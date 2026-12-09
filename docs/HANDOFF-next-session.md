@@ -19,12 +19,13 @@
     `RulesSignature` (ECDSA P-256, raw r||s or DER), `RuleUpdateValidator`, `Proposal`, `MiniJson.stringify`.
   - `scam_rules_v2.json` = extension keywords + mobile profile (made by `migrate-v1`). The v1 file stays for parity.
   - `rules-cli/`: evaluate / validate / apply / keygen / sign / verify / migrate-v1.
-  - `testset/testset.json` (71 made-up messages), `proposals/example-mobile-categories.json` (DRAFT, not approved).
+  - `testset/testset.json` (71 made-up messages), `proposals/applied/0002-mobile-categories.json` (approved by Jon, now rules v2).
   - `backend/supabase/migrations/0001_rules_backend.sql` (checked in PGlite: re-runnable, RLS, auto-live blocklist).
   - `.github/workflows/rules-check.yml`. Docs: `docs/rules-backend.md`, `docs/rules-format-v2.md`.
   - Jon decided (10 Dec): hard-signal categories = the 7 set by migrate-v1; any web link is a hard signal;
     hard-signal categories add the full weight for every phrase (gift card text = 100, high).
-  - Open: Jon is reviewing the draft proposal's keywords before approving.
+  - Jon approved the 5 phone categories + 5 demotes (fixed 'earn 300', dropped 'to avoid a'): bundled rules are now v2.
+    `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 
 ## Decided by Jon (do not reopen)
 - test_content.js not ported (string checks only); scoring tests instead.

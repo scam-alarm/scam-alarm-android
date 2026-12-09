@@ -10,10 +10,29 @@ class RuleSetV2Test {
 
     private val v2 = RuleSet.loadBundledV2()
 
-    @Test fun `bundled v2 has the extension's categories and keywords in the same order`() {
+    @Test fun `bundled v2 starts with the extension's categories and keywords in the same order`() {
         val v1 = RuleSet.loadBundled()
-        assertEquals(1, v2.version)
-        assertEquals(v1.categories.map { it.copy(hardSignal = false) }, v2.categories.map { it.copy(hardSignal = false) })
+        assertEquals(2, v2.version)
+        assertEquals(v1.categories.map { it.copy(hardSignal = false) }, v2.categories.take(25).map { it.copy(hardSignal = false) })
+    }
+
+    @Test fun `bundled v2 has the 5 phone categories Jon approved`() {
+        assertEquals(
+            listOf("verification_code_theft", "new_number_family", "delivery_toll_fee", "bank_safe_account", "task_job_scam"),
+            v2.categories.drop(25).map { it.id },
+        )
+        val keywords = v2.categories.flatMap { it.keywords }
+        assertTrue("earn 300" in keywords)
+        assertTrue("to avoid a" !in keywords)
+    }
+
+    @Test fun `hard-signal categories are the 7 Jon confirmed plus 4 of the new phone ones`() {
+        assertEquals(
+            setOf("financial_high_risk", "payment_request_tactics", "fake_invoice_scam", "credential_phishing",
+                "gift_card_scam", "crypto_investment_scam", "document_sharing_phishing",
+                "verification_code_theft", "delivery_toll_fee", "bank_safe_account", "task_job_scam"),
+            v2.categories.filter { it.hardSignal }.map { it.id }.toSet(),
+        )
     }
 
     @Test fun `bundled v2 has the mobile profile from the spec`() {
@@ -22,7 +41,10 @@ class RuleSetV2Test {
         assertEquals(2.0, p.categoryCapFactor)
         assertEquals(70, p.softCap)
         assertEquals(100, p.displayCap)
-        assertEquals(mapOf("can you help" to 0, "wedding" to 0), p.demotedPhrases)
+        assertEquals(
+            mapOf("can you help" to 0, "wedding" to 0, "nhs" to 10, "general" to 5, "captain" to 5, "major" to 5, "help me with" to 10),
+            p.demotedPhrases,
+        )
         assertEquals(Thresholds(40, 80), v2.thresholds)
     }
 

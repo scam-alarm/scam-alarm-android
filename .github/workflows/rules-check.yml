@@ -27,6 +27,8 @@ jobs:
         run: ./gradlew --no-daemon -q :rules-cli:run --args="validate core/src/main/resources/scam_rules_v2.json"
       - name: Evaluate proposals against the test set
         run: |
+          # Pending proposals only; proposals/applied/ holds ones already in the bundled rules.
+          shopt -s nullglob
           status=0
           for p in proposals/*.json; do
             echo "::group::$p"

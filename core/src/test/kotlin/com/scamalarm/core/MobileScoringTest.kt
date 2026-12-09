@@ -162,6 +162,21 @@ class MobileScoringTest {
         @Test fun `chat messages the extension flags stay low on the phone`() {
             assertEquals(RiskLevel.LOW, scorer.score("Can you help me move the sofa on Saturday? I'll buy pizza").level)
             assertEquals(RiskLevel.LOW, scorer.score("Can't wait for the wedding next month! What are you wearing?").level)
+            assertEquals(RiskLevel.LOW, scorer.score("NHS: Your flu vaccine is due. Book at your GP surgery.").level)
+            assertEquals(RiskLevel.LOW, scorer.score("The captain played well but the general feeling is we need a major change").level)
+            assertEquals(RiskLevel.LOW, scorer.score("Can you help me with my maths homework later?").level)
+        }
+
+        @Test fun `the phone scam types from the spec are found`() {
+            assertEquals(RiskLevel.HIGH, scorer.score("Hi, I sent you a 6 digit code by mistake, can you send it back to me please?").level)
+            assertEquals(RiskLevel.HIGH, scorer.score("Lloyds: transfer your funds to a new secure account we have set up for you.").level)
+            assertEquals(RiskLevel.HIGH, scorer.score("Earn £300 a day liking videos from home, paid daily. Reply YES to get started").level)
+            assertEquals(RiskLevel.HIGH, scorer.score("DVLA: You have an unpaid road toll charge of £3.50. Pay now to avoid a penalty").level)
+            assertTrue(scorer.score("Mum I lost my phone, this is my new number").level != RiskLevel.LOW)
+        }
+
+        @Test fun `a new-number text alone is not high, it is not a hard signal`() {
+            assertEquals(RiskLevel.MEDIUM, scorer.score("Mum I lost my phone, this is my new number, save this number").level)
         }
 
         @Test fun `clear scams are still high on the phone`() {

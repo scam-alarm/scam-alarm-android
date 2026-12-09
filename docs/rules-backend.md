@@ -23,10 +23,11 @@ Where the scam keywords live, how they change and how phones get them.
 | Part | Where |
 |---|---|
 | Format 2 rules, mobile scoring, signature checks, update checks, proposals | `core/` (pure Kotlin, also used by the app) |
-| Phone's starting rules (extension keywords + mobile profile) | `core/src/main/resources/scam_rules_v2.json` |
+| Phone's starting rules, version 2 (extension keywords + mobile profile + Jon's approved phone categories) | `core/src/main/resources/scam_rules_v2.json` |
 | Rules tool (evaluate, validate, apply, keygen, sign, verify, migrate) | `rules-cli/` |
 | Test set: made-up messages | `testset/testset.json` |
-| Example proposal: **draft, not approved** | `proposals/example-mobile-categories.json` |
+| Approved proposals already in the rules | `proposals/applied/` |
+| New proposals waiting for Jon (checked on every push) | `proposals/*.json` |
 | Database tables, security and the public bucket | `backend/supabase/migrations/0001_rules_backend.sql` |
 | Checks on every push | `.github/workflows/rules-check.yml` |
 
@@ -37,7 +38,7 @@ Still to build: the publisher Edge Function, the review screen at admin.scam-ala
 Run from the repo root:
 
 ```bash
-gradle -q :rules-cli:run --args="evaluate core/src/main/resources/scam_rules_v2.json testset/testset.json proposals/example-mobile-categories.json"
+gradle -q :rules-cli:run --args="evaluate core/src/main/resources/scam_rules_v2.json testset/testset.json proposals/my-proposal.json"
 ```
 
 | Command | What it does |

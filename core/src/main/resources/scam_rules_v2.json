@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "version": 1,
+  "version": 2,
   "published_at": null,
   "thresholds": {
     "medium": 40,
@@ -2255,6 +2255,93 @@
         "norton security offer",
         "mcafee offer"
       ]
+    },
+    {
+      "id": "verification_code_theft",
+      "weight": 45,
+      "description": "Asking for a one-time code sent by text or app",
+      "hard_signal": true,
+      "keywords": [
+        "sent you a code by mistake",
+        "6 digit code by mistake",
+        "send the code back",
+        "send it back to me",
+        "reply with the code",
+        "tell me the code",
+        "forward the code",
+        "share the code with me",
+        "verification code you received",
+        "code we just sent"
+      ]
+    },
+    {
+      "id": "new_number_family",
+      "weight": 40,
+      "description": "Hi Mum / Hi Dad: a family member on a new number asking for help",
+      "hard_signal": false,
+      "keywords": [
+        "this is my new number",
+        "my new number",
+        "lost my phone",
+        "dropped my phone",
+        "old phone broke",
+        "phone broke",
+        "message me on this number",
+        "save this number",
+        "new phone who dis"
+      ]
+    },
+    {
+      "id": "delivery_toll_fee",
+      "weight": 40,
+      "description": "Small fees for parcels, customs, tolls or fines",
+      "hard_signal": true,
+      "keywords": [
+        "unpaid road toll",
+        "toll charge",
+        "parcel is held at customs",
+        "held at customs",
+        "customs fee",
+        "redelivery fee",
+        "unpaid redelivery",
+        "pay within 24 hours",
+        "avoid a penalty",
+        "parcel will be returned"
+      ]
+    },
+    {
+      "id": "bank_safe_account",
+      "weight": 50,
+      "description": "Moving money to a 'safe' or 'secure' account",
+      "hard_signal": true,
+      "keywords": [
+        "safe account",
+        "secure account we have set up",
+        "transfer your funds",
+        "move your money",
+        "account has been compromised",
+        "new secure account",
+        "a new payee was added",
+        "new payee"
+      ]
+    },
+    {
+      "id": "task_job_scam",
+      "weight": 40,
+      "description": "Paid tasks: liking videos, app reviews, top up to unlock commission",
+      "hard_signal": true,
+      "keywords": [
+        "liking videos",
+        "like videos",
+        "app review tasks",
+        "review tasks",
+        "paid daily",
+        "top up your account",
+        "unlock higher commission",
+        "earn 300",
+        "reply yes to get started",
+        "hiring part time online"
+      ]
     }
   ],
   "mobile_profile": {
@@ -2271,7 +2358,12 @@
     ],
     "demoted_phrases": {
       "can you help": 0,
-      "wedding": 0
+      "wedding": 0,
+      "nhs": 10,
+      "general": 5,
+      "captain": 5,
+      "major": 5,
+      "help me with": 10
     }
   },
   "blocklist": {

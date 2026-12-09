@@ -59,10 +59,8 @@ class ProposalTest {
         assertFalse(Proposal.parse("""{"id":"p","changes":[{"op":"demote","phrase":"x","weight":0}]}""").isBlocklistOnly)
     }
 
-    @Test fun `the example proposal in the repo parses and applies to the bundled rules`() {
-        val json = java.io.File("../proposals/example-mobile-categories.json").readText()
-        val r = Proposal.parse(json).applyTo(RuleSet.loadBundledV2())
-        assertEquals(30, r.categories.size)
-        assertEquals(emptyList(), RuleUpdateValidator.contentProblems(r.copy(version = 2), RuleSet.loadBundledV2()))
+    @Test fun `applying the approved proposal again is refused, its categories already exist`() {
+        val json = java.io.File("../proposals/applied/0002-mobile-categories.json").readText()
+        assertThrows<IllegalArgumentException> { Proposal.parse(json).applyTo(RuleSet.loadBundledV2()) }
     }
 }

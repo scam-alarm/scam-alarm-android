@@ -13,7 +13,8 @@ class CliTest {
     private val root = File("..").canonicalFile
     private val v2 = File(root, "core/src/main/resources/scam_rules_v2.json").path
     private val testset = File(root, "testset/testset.json").path
-    private val proposal = File(root, "proposals/example-mobile-categories.json").path
+    private val v1 = File(root, "core/src/main/resources/scam_rules.json").path
+    private val approved = File(root, "proposals/applied/0002-mobile-categories.json").path
 
     private fun run(vararg args: String): Pair<Int, String> {
         val lines = ArrayList<String>()
@@ -21,10 +22,12 @@ class CliTest {
         return code to lines.joinToString("\n")
     }
 
-    @Test fun `migrate-v1 makes exactly the bundled v2 file`() {
-        val out = File(dir, "v2.json")
-        assertEquals(0, run("migrate-v1", File(root, "core/src/main/resources/scam_rules.json").path, out.path).first)
-        assertEquals(File(v2).readText(), out.readText())
+    @Test fun `migrate-v1 then the approved proposal rebuilds exactly the bundled v2 file`() {
+        val first = File(dir, "v1-migrated.json")
+        val second = File(dir, "v2.json")
+        assertEquals(0, run("migrate-v1", v1, first.path).first)
+        assertEquals(0, run("apply", first.path, approved, second.path).first)
+        assertEquals(File(v2).readText(), second.readText())
     }
 
     @Test fun `keygen, sign and verify work together, and a changed file fails`() {
@@ -43,8 +46,10 @@ class CliTest {
         assertEquals("keep me", priv.readText())
     }
 
-    @Test fun `evaluate with the example proposal reports what changes and passes`() {
-        val (code, text) = run("evaluate", v2, testset, proposal)
+    @Test fun `evaluate with the approved proposal on the migrated rules reports what changes and passes`() {
+        val first = File(dir, "v1-migrated.json")
+        run("migrate-v1", v1, first.path)
+        val (code, text) = run("evaluate", first.path, testset, approved)
         assertTrue("Newly found scams" in text, text)
         assertTrue("Newly flagged by mistake (0)" in text, text)
         assertTrue("Scams no longer found (0)" in text, text)
@@ -54,18 +59,21 @@ class CliTest {
 
     @Test fun `evaluate fails a proposal that makes things worse`() {
         val bad = File(dir, "bad.json").apply {
-            writeText("""{"id":"bad","summary":"","changes":[{"op":"demote","phrase":"gift cards","weight":0},
-                {"op":"set_weight","category":"gift_card_scam","weight":1}]}""")
+            writeText("""{"id":"bad","summary":"","changes":[{"op":"add_keywords","category":"gift_card_scam","keywords":["dinner"]}]}""")
         }
         val (code, text) = run("evaluate", v2, testset, bad.path)
-        assertTrue("Scams no longer found (0)" !in text, text)
+        assertTrue("Newly flagged by mistake (0)" !in text, text)
+        assertTrue("dinner-tonight" in text, text)
         assertEquals(1, code)
     }
 
     @Test fun `apply writes the next version and validate accepts it`() {
+        val small = File(dir, "small.json").apply {
+            writeText("""{"id":"s","changes":[{"op":"add_keywords","category":"gift_card_scam","keywords":["steam card codes"]}]}""")
+        }
         val out = File(dir, "v2-next.json")
-        assertEquals(0, run("apply", v2, proposal, out.path).first)
-        assertEquals(2, RuleSet.parse(out.readText()).version)
+        assertEquals(0, run("apply", v2, small.path, out.path).first)
+        assertEquals(3, RuleSet.parse(out.readText()).version)
         assertEquals(0, run("validate", out.path, v2).first)
         assertEquals(1, run("validate", v2, out.path).first)
     }
