@@ -1,4 +1,4 @@
-# Handoff: where we are (10 Dec 2026)
+# Handoff: where we are (10 Dec 2026, updated after step 2 local parts)
 
 ## Done
 - **Step 1 (scoring core)**: approved state, 116/116 tests passing (`gradle :core:test`).
@@ -12,6 +12,18 @@
   - Expected scores were generated from a verbatim copy of content.js's scorer. To confirm against
     the real file: copy it to `extension-reference/content.js` (git-ignored, holds the Web Risk key) and run
     `node tools/node-parity/generate_expected.js extension-reference/content.js`.
+
+- **Step 2 local parts** (branch `step-2-rules-backend`): 181/181 tests (`gradle :core:test :rules-cli:test`).
+  - core: format 2 rules (`RuleSet.parse` reads both formats, `toV2Json`), MobileProfile scoring
+    (+50% repeat hits capped 2x, soft cap 70 without a hard signal, display cap 100, demoted phrases, blocklist),
+    `RulesSignature` (ECDSA P-256, raw r||s or DER), `RuleUpdateValidator`, `Proposal`, `MiniJson.stringify`.
+  - `scam_rules_v2.json` = extension keywords + mobile profile (made by `migrate-v1`). The v1 file stays for parity.
+  - `rules-cli/`: evaluate / validate / apply / keygen / sign / verify / migrate-v1.
+  - `testset/testset.json` (71 made-up messages), `proposals/example-mobile-categories.json` (DRAFT, not approved).
+  - `backend/supabase/migrations/0001_rules_backend.sql` (checked in PGlite: re-runnable, RLS, auto-live blocklist).
+  - `.github/workflows/rules-check.yml`. Docs: `docs/rules-backend.md`, `docs/rules-format-v2.md`.
+  - Open questions for Jon: which categories are hard signals; any web link as a hard signal; a single category
+    with 2 hits (e.g. gift cards) is medium on the phone (75) vs high in the extension (100); approve the draft proposal.
 
 ## Decided by Jon (do not reopen)
 - test_content.js not ported (string checks only); scoring tests instead.
@@ -36,9 +48,11 @@
 - Phase C: phone reports and "Not a scam" taps feed in (needs app step 7).
 
 ## Next
-1. Confirm the Supabase connector now points at the Scam Alarm account (list organisations/projects).
-2. Ask Jon (multiple-choice question format, always) to confirm creating "scam-alarm-rules" in London, then create it.
-3. Start step 2 with the local parts first: core rules format v2 + checks + signing verification + test tool.
+1. Jon creates "scam-alarm-rules" (London) by hand and pastes the SQL (steps in docs/rules-backend.md).
+   Claude does not connect to that project.
+2. Get Jon's answers on the open questions above (multiple-choice question tool).
+3. Then: publisher Edge Function (signs with the key in Supabase secrets), review screen at admin.scam-alarm.com
+   (preview first), app download step.
 
 ## How Jon works
 - Always ask questions with the multiple-choice question tool.

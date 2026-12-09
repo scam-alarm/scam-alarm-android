@@ -22,3 +22,11 @@ node tools/node-parity/generate_expected.js extension-reference/content.js # fro
 
 ## Secrets
 `extension-reference/content.js` holds a Google Web Risk key. It is git-ignored: never commit it.
+
+## Rules backend (build step 2)
+
+See [docs/rules-backend.md](docs/rules-backend.md) and [docs/rules-format-v2.md](docs/rules-format-v2.md).
+
+```bash
+gradle :core:test :rules-cli:test
+```

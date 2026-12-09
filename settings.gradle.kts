@@ -17,6 +17,7 @@ dependencyResolutionManagement {
 rootProject.name = "scam-alarm-android"
 
 include(":core")
+include(":rules-cli")
 
 // The app module needs the Android SDK. Machines without it (CI for the core,
 // cloud sessions) still build and test :core. Android Studio always has an SDK.
@@ -24,8 +25,9 @@ val localProps = java.util.Properties().apply {
     val f = file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
-val hasAndroidSdk = localProps.getProperty("sdk.dir") != null ||
-    System.getenv("ANDROID_HOME") != null || System.getenv("ANDROID_SDK_ROOT") != null
+// Blank counts as unset, so CI can skip the app with ANDROID_HOME="".
+val hasAndroidSdk = !localProps.getProperty("sdk.dir").isNullOrBlank() ||
+    !System.getenv("ANDROID_HOME").isNullOrBlank() || !System.getenv("ANDROID_SDK_ROOT").isNullOrBlank()
 gradle.extensions.extraProperties["withAndroidApp"] = hasAndroidSdk
 if (hasAndroidSdk) {
     include(":app")

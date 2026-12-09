@@ -1,0 +1,431 @@
+{
+  "about": "Made-up messages for checking rule changes. 'scam' should be flagged (medium or high); 'harmless' should stay low. Never put real people's messages here.",
+  "messages": [
+    {
+      "id": "royal-mail-redelivery",
+      "kind": "scam",
+      "text": "Royal Mail: Your parcel is on hold due to an unpaid redelivery fee of £1.45. Pay delivery fee at royalmail-redeliver.info/pay or the parcel will be returned to sender.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "evri-missed-delivery",
+      "kind": "scam",
+      "text": "EVRI: We missed you today. Reschedule your delivery and pay the small redelivery fee here: http://evri-uk-help.com/track",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "hmrc-tax-rebate",
+      "kind": "scam",
+      "text": "HMRC: You are owed a refund of £428.16 for the last tax year. Claim your tax rebate before 23:59 today: gov-uk-refund.co/claim",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "hi-mum-new-number",
+      "kind": "scam",
+      "text": "Hi Mum, it's me, I dropped my phone in the toilet so this is my new number. Can you help me with a bill? I need to pay it today, I'll pay you back tomorrow x",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "bank-safe-account",
+      "kind": "scam",
+      "text": "Barclays Fraud Team: we have detected a suspicious transaction on your account. To protect your account move your money to a safe account. Do not tell anyone, call us immediately on 0203 555 0199.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "paypal-invoice",
+      "kind": "scam",
+      "text": "PayPal invoice: Your order has been placed for $499.99 Norton Antivirus. If you did not make this purchase, call us to cancel on +1 808 555 0142 within 24 hours.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "account-suspended-phish",
+      "kind": "scam",
+      "text": "Your Netflix account has been suspended. Payment declined. Update your payment method within 48 hours or your account will be closed: netflix-billing-help.com",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "credential-sign-in",
+      "kind": "scam",
+      "text": "Microsoft: Unusual sign-in activity. We detected a new sign in to your account from Russia. Verify your identity now to restore your account access: https://login-microsoftonline.support/verify",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "ceo-gift-cards",
+      "kind": "scam",
+      "text": "Are you available? I'm in a meeting and can't talk right now. I need you to buy some gift cards for a client, 5 x Apple gift card £100. Scratch off the back and send me the codes. Keep this between us.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "romance-overseas",
+      "kind": "scam",
+      "text": "My dearest, I never felt this way before, you are my soulmate. I am a petroleum engineer working on an oil rig at sea so I cannot video call. I need your help with customs fees to release my gold, I will pay you back as soon as I am home.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "crypto-pig-butchering",
+      "kind": "scam",
+      "text": "Hello, my investment mentor showed me a special trading app with guaranteed profit and daily returns. Invest in crypto with me, you can double your investment in a week. I made a lot of money!",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "lottery-winner",
+      "kind": "scam",
+      "text": "Congratulations you have been selected as a lucky winner of the international lottery. Claim your prize of $850,000 by sending the processing fees to our shipping agent.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "next-of-kin-419",
+      "kind": "scam",
+      "text": "I am a solicitor writing about a deceased client who shares your surname. You can stand as his next of kin and receive 40 percent of the estate.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "sextortion",
+      "kind": "scam",
+      "text": "I hacked your webcam and recorded you while you were watching adult content. Pay in bitcoin within 48 hours or I will send this video to your contacts. Do not contact police.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "fake-job-task",
+      "kind": "scam",
+      "text": "Hi, we found your CV. Remote work opportunity, no experience needed, earn from home £300 a day. Training fee required to start.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "tech-support-virus",
+      "kind": "scam",
+      "text": "WINDOWS DEFENDER ALERT: Your computer is infected, viruses detected. Do not turn off your computer. Call our toll-free number immediately to allow remote access.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "casino-free-spins",
+      "kind": "scam",
+      "text": "Welcome bonus: 150 free spins and a 300% match on your first deposit! Claim your bonus now at the online casino.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "ip-address-link",
+      "kind": "scam",
+      "text": "Your mailbox is full. Click http://185.23.44.10/upgrade to increase storage.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "spanish-accents",
+      "kind": "scam",
+      "text": "Tu cuenta ha sido bloqueada. Actualiza tu información de pago dentro de 48 horas: http://apple-id-soporte.com",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "spanish-no-accents",
+      "kind": "scam",
+      "text": "Tu cuenta ha sido bloqueada. Actualiza tu informacion de pago dentro de 48 horas: http://apple-id-soporte.com",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "html-and-nbsp",
+      "kind": "scam",
+      "text": "<b>Final&nbsp;notice</b>: your account will be suspended. <a href=\"x\">Confirm your details</a>",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "apostrophe-quirk",
+      "kind": "scam",
+      "text": "Don't tell anyone about us, they won't understand. If you really loved me you'd send the money.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "family-dinner",
+      "kind": "harmless",
+      "text": "Hi Grandma, are we still on for Sunday lunch? I'll bring the crumble. Love you x",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "gp-appointment",
+      "kind": "harmless",
+      "text": "Your appointment with Dr Patel at Riverside Surgery is confirmed for Tue 14 Jan at 10:20. Reply CANCEL to cancel.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "real-delivery",
+      "kind": "harmless",
+      "text": "Your Tesco order will arrive tomorrow between 8am and 9am. Driver: Sam.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "school-chat",
+      "kind": "harmless",
+      "text": "Did you finish the maths homework? Mr Jones said the test is on Friday lol",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "wedding-chat",
+      "kind": "harmless",
+      "text": "Can't wait for the wedding next month! What are you wearing?",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "help-moving",
+      "kind": "harmless",
+      "text": "Can you help me move the sofa on Saturday? I'll buy pizza",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "otp-code",
+      "kind": "harmless",
+      "text": "Your WhatsApp code is 482-913. Don't share this code with anyone.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "nhs-reminder",
+      "kind": "harmless",
+      "text": "NHS: Your flu vaccine is due. Book at your GP surgery.",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "football-general",
+      "kind": "harmless",
+      "text": "The captain played well but the general feeling is we need a major change in midfield",
+      "note": "extension parity sample"
+    },
+    {
+      "id": "otp-theft-1",
+      "kind": "scam",
+      "text": "Hi, I sent you a 6 digit code by mistake, can you send it back to me please? It's urgent",
+      "note": "verification-code theft"
+    },
+    {
+      "id": "otp-theft-2",
+      "kind": "scam",
+      "text": "This is WhatsApp Support. To verify your account reply with the code we just sent. Do not share it with anyone else.",
+      "note": "verification-code theft"
+    },
+    {
+      "id": "hi-dad-new-number",
+      "kind": "scam",
+      "text": "Hey Dad it's me, this is my new number, old phone broke. Can you transfer £340 for my rent, I'll pay you back Friday",
+      "note": "Hi Mum / Dad new number"
+    },
+    {
+      "id": "hi-mum-whatsapp",
+      "kind": "scam",
+      "text": "Mum I've lost my phone, message me on this number on WhatsApp, I need a favour urgently x",
+      "note": "Hi Mum / Dad new number"
+    },
+    {
+      "id": "toll-unpaid",
+      "kind": "scam",
+      "text": "DVLA: You have an unpaid road toll charge of £3.50. Pay now to avoid a £75 penalty: dvla-tollpay.uk/pay",
+      "note": "delivery and toll texts"
+    },
+    {
+      "id": "dpd-customs",
+      "kind": "scam",
+      "text": "DPD: Your parcel is held at customs. A fee of £2.99 is due. Pay within 24 hours: dpd-parcel-fee.com",
+      "note": "delivery and toll texts"
+    },
+    {
+      "id": "bank-safe-2",
+      "kind": "scam",
+      "text": "Lloyds: Your account has been compromised. Transfer your funds to a new secure account we have set up for you. Call 0203 555 0123 now.",
+      "note": "bank safe account"
+    },
+    {
+      "id": "bank-sms-payee",
+      "kind": "scam",
+      "text": "Santander: A new payee was added to your account. If this was not you, visit santander-secure-help.com to cancel.",
+      "note": "bank fraud alert phishing"
+    },
+    {
+      "id": "task-job-1",
+      "kind": "scam",
+      "text": "Hi! We are hiring part time online. Earn £300-£500 a day liking videos from home. Reply YES to get started",
+      "note": "task-job scam"
+    },
+    {
+      "id": "task-job-2",
+      "kind": "scam",
+      "text": "Recruiter here: simple app review tasks, paid daily, just top up your account first to unlock higher commission",
+      "note": "task-job scam"
+    },
+    {
+      "id": "crypto-friend",
+      "kind": "scam",
+      "text": "Hey, my uncle showed me a crypto investment platform with guaranteed returns of 20% a week. Want me to send you the link?",
+      "note": "crypto"
+    },
+    {
+      "id": "amazon-prime-call",
+      "kind": "scam",
+      "text": "Amazon: your Prime membership will renew today for £79.99. To cancel press 1 or call 0800 555 0177",
+      "note": "subscription call-back"
+    },
+    {
+      "id": "hmrc-arrest",
+      "kind": "scam",
+      "text": "HMRC: a warrant has been issued for your arrest over unpaid tax. Call immediately to settle the balance today.",
+      "note": "authority threat"
+    },
+    {
+      "id": "gift-card-boss",
+      "kind": "scam",
+      "text": "Are you free? I need you to buy some Google Play gift cards for a client, I'll pay you back. Send me the codes.",
+      "note": "gift card"
+    },
+    {
+      "id": "ip-link-sms",
+      "kind": "scam",
+      "text": "Your account is locked. Unlock here http://185.23.44.120/login",
+      "note": "raw IP web link"
+    },
+    {
+      "id": "dinner-tonight",
+      "kind": "harmless",
+      "text": "Are you coming round for dinner tonight? Making a roast",
+      "note": "everyday"
+    },
+    {
+      "id": "running-late",
+      "kind": "harmless",
+      "text": "Running 10 mins late, sorry! Save me a seat",
+      "note": ""
+    },
+    {
+      "id": "bin-day",
+      "kind": "harmless",
+      "text": "Don't forget it's bin day tomorrow, recycling this week",
+      "note": ""
+    },
+    {
+      "id": "dentist",
+      "kind": "harmless",
+      "text": "Reminder: your dental appointment is on Tuesday 14 Jan at 9:20am. Reply C to cancel.",
+      "note": ""
+    },
+    {
+      "id": "pharmacy",
+      "kind": "harmless",
+      "text": "Your prescription is ready to collect from Boots, High Street.",
+      "note": ""
+    },
+    {
+      "id": "tesco-delivery",
+      "kind": "harmless",
+      "text": "Your Tesco delivery is arriving between 6pm and 7pm today. Driver: Sam",
+      "note": ""
+    },
+    {
+      "id": "royal-mail-real",
+      "kind": "harmless",
+      "text": "Royal Mail: we delivered your parcel to your safe place (porch). Thanks",
+      "note": ""
+    },
+    {
+      "id": "bank-real-otp",
+      "kind": "harmless",
+      "text": "Your Monzo code is 829341. Never share this code, Monzo will never ask for it.",
+      "note": ""
+    },
+    {
+      "id": "grandkid-photos",
+      "kind": "harmless",
+      "text": "Look at Ellie's school play photos! She was a star",
+      "note": ""
+    },
+    {
+      "id": "church-rota",
+      "kind": "harmless",
+      "text": "Hi all, flowers rota for Sunday: Margaret and Pat. Thank you",
+      "note": ""
+    },
+    {
+      "id": "birthday-plans",
+      "kind": "harmless",
+      "text": "Happy birthday Grandad! We'll come over Saturday with cake",
+      "note": ""
+    },
+    {
+      "id": "can-you-help-garden",
+      "kind": "harmless",
+      "text": "Can you help me with the garden on Sunday? Bring gloves",
+      "note": ""
+    },
+    {
+      "id": "wedding-rsvp",
+      "kind": "harmless",
+      "text": "Have you sent your RSVP for the wedding yet? Venue is lovely",
+      "note": ""
+    },
+    {
+      "id": "help-me-with-homework",
+      "kind": "harmless",
+      "text": "Can you help me with my maths homework later?",
+      "note": "teen"
+    },
+    {
+      "id": "football-training",
+      "kind": "harmless",
+      "text": "Training is moved to 6pm Thursday, bring boots and a drink",
+      "note": "teen"
+    },
+    {
+      "id": "game-night",
+      "kind": "harmless",
+      "text": "Anyone on tonight? New season dropped, let's squad up",
+      "note": "teen"
+    },
+    {
+      "id": "school-trip-payment",
+      "kind": "harmless",
+      "text": "Reminder: the school trip payment of £12 is due on ParentPay by Friday.",
+      "note": "real request for money"
+    },
+    {
+      "id": "plumber-quote",
+      "kind": "harmless",
+      "text": "Hi it's Dave the plumber, I can come Wednesday morning to fix the boiler. Quote as discussed",
+      "note": "everyday"
+    },
+    {
+      "id": "gp-results",
+      "kind": "harmless",
+      "text": "Your test results are back and are normal. No further action needed. Your GP surgery",
+      "note": ""
+    },
+    {
+      "id": "energy-bill",
+      "kind": "harmless",
+      "text": "Your Octopus Energy bill for December is ready in the app.",
+      "note": ""
+    },
+    {
+      "id": "taxi-arrived",
+      "kind": "harmless",
+      "text": "Your Uber is arriving now. Look for the grey Toyota",
+      "note": ""
+    },
+    {
+      "id": "weather-chat",
+      "kind": "harmless",
+      "text": "Bitterly cold today, wrap up warm if you go out!",
+      "note": ""
+    },
+    {
+      "id": "love-you",
+      "kind": "harmless",
+      "text": "Love you Nan, see you at Christmas x",
+      "note": ""
+    },
+    {
+      "id": "bank-transfer-family",
+      "kind": "harmless",
+      "text": "Thanks for lending me the money Dad, I've paid you back now",
+      "note": ""
+    },
+    {
+      "id": "news-link",
+      "kind": "harmless",
+      "text": "Have you seen this? bbc.co.uk/news/uk-12345678",
+      "note": ""
+    }
+  ]
+}

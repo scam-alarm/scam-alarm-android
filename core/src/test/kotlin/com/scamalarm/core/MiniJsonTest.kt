@@ -33,3 +33,24 @@ class MiniJsonTest {
         }
     }
 }
+
+class MiniJsonStringifyTest {
+    @Test fun `writes and reads back nested values`() {
+        val value = linkedMapOf<String, Any?>("a" to 1L, "b" to listOf("x", true, null, 2.5), "c" to emptyMap<String, Any>(), "d" to emptyList<Any>())
+        val compact = MiniJson.stringify(value)
+        assertEquals("""{"a":1,"b":["x",true,null,2.5],"c":{},"d":[]}""", compact)
+        assertEquals(value, MiniJson.parse(compact))
+        assertEquals(value, MiniJson.parse(MiniJson.stringify(value, indent = 2)))
+    }
+
+    @Test fun `escapes quotes, backslashes and control characters`() {
+        val s = "say \"hi\"\\ \n\t\u0001 £ é"
+        val json = MiniJson.stringify(s)
+        assertEquals("\"say \\\"hi\\\"\\\\ \\n\\t\\u0001 £ é\"", json)
+        assertEquals(s, MiniJson.parse(json))
+    }
+
+    @Test fun `whole doubles are written without a decimal point`() {
+        assertEquals("2", MiniJson.stringify(2.0))
+    }
+}

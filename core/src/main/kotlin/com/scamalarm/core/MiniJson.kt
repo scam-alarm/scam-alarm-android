@@ -21,6 +21,72 @@ object MiniJson {
         return value
     }
 
+    /**
+     * Writes a value made of Map, List, String, Number, Boolean and null as JSON.
+     * With [indent] > 0 the output is pretty-printed. Map key order is kept.
+     */
+    fun stringify(value: Any?, indent: Int = 0): String = StringBuilder().also { write(it, value, indent, 0) }.toString()
+
+    private fun write(sb: StringBuilder, value: Any?, indent: Int, depth: Int) {
+        fun newline(d: Int) { if (indent > 0) { sb.append('\n'); repeat(indent * d) { sb.append(' ') } } }
+        when (value) {
+            null -> sb.append("null")
+            is String -> writeString(sb, value)
+            is Boolean -> sb.append(value)
+            is Int, is Long, is Short, is Byte -> sb.append(value.toString())
+            is Double, is Float -> {
+                val d = (value as Number).toDouble()
+                require(d.isFinite()) { "JSON cannot hold $d" }
+                if (d == Math.floor(d) && Math.abs(d) < 1e15) sb.append(d.toLong()) else sb.append(d.toString())
+            }
+            is Map<*, *> -> {
+                if (value.isEmpty()) { sb.append("{}"); return }
+                sb.append('{')
+                var first = true
+                for ((k, v) in value) {
+                    if (!first) sb.append(',')
+                    first = false
+                    newline(depth + 1)
+                    writeString(sb, k as? String ?: error("JSON object keys must be strings"))
+                    sb.append(if (indent > 0) ": " else ":")
+                    write(sb, v, indent, depth + 1)
+                }
+                newline(depth)
+                sb.append('}')
+            }
+            is Collection<*> -> {
+                if (value.isEmpty()) { sb.append("[]"); return }
+                sb.append('[')
+                var first = true
+                for (v in value) {
+                    if (!first) sb.append(',')
+                    first = false
+                    newline(depth + 1)
+                    write(sb, v, indent, depth + 1)
+                }
+                newline(depth)
+                sb.append(']')
+            }
+            else -> error("Cannot write ${value::class.simpleName} as JSON")
+        }
+    }
+
+    private fun writeString(sb: StringBuilder, s: String) {
+        sb.append('"')
+        for (c in s) {
+            when {
+                c == '"' -> sb.append("\\\"")
+                c == '\\' -> sb.append("\\\\")
+                c == '\n' -> sb.append("\\n")
+                c == '\r' -> sb.append("\\r")
+                c == '\t' -> sb.append("\\t")
+                c < ' ' -> sb.append("\\u%04x".format(c.code))
+                else -> sb.append(c)
+            }
+        }
+        sb.append('"')
+    }
+
     private class Parser(val s: String) {
         var pos = 0
 

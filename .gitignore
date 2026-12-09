@@ -6,3 +6,8 @@ local.properties
 .DS_Store
 # content.js holds a Google Web Risk API key: never commit it.
 extension-reference/content.js
+
+# Signing keys: never commit
+*.key
+*.pem
+private*.b64

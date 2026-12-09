@@ -1,0 +1,36 @@
+name: Rules check
+
+on:
+  push:
+    branches: [main, "step-*"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # Blank = no Android SDK: build and test :core and :rules-cli only.
+      ANDROID_HOME: ""
+      ANDROID_SDK_ROOT: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Core and rules tool tests
+        run: ./gradlew --no-daemon :core:test :rules-cli:test
+      - name: Check the bundled phone rules
+        run: ./gradlew --no-daemon -q :rules-cli:run --args="validate core/src/main/resources/scam_rules_v2.json"
+      - name: Evaluate proposals against the test set
+        run: |
+          status=0
+          for p in proposals/*.json; do
+            echo "::group::$p"
+            ./gradlew --no-daemon -q :rules-cli:run --args="evaluate core/src/main/resources/scam_rules_v2.json testset/testset.json $p" || status=1
+            echo "::endgroup::"
+          done
+          exit $status

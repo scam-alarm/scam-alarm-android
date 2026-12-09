@@ -1,0 +1,69 @@
+{
+  "id": "example-mobile-categories",
+  "summary": "DRAFT for Jon: the spec's 5 phone scam types as new categories, and quieter scoring for chat words that flag everyday messages.",
+  "source": "Drafted by Claude from the spec (Tech tab, mobile profile). Not approved.",
+  "changes": [
+    {
+      "op": "add_category",
+      "category": "verification_code_theft",
+      "weight": 45,
+      "hard_signal": true,
+      "description": "Asking for a one-time code sent by text or app",
+      "keywords": [
+        "sent you a code by mistake", "6 digit code by mistake", "send the code back", "send it back to me",
+        "reply with the code", "tell me the code", "forward the code", "share the code with me",
+        "verification code you received", "code we just sent"
+      ]
+    },
+    {
+      "op": "add_category",
+      "category": "new_number_family",
+      "weight": 40,
+      "hard_signal": false,
+      "description": "Hi Mum / Hi Dad: a family member on a new number asking for help",
+      "keywords": [
+        "this is my new number", "my new number", "lost my phone", "dropped my phone", "old phone broke",
+        "phone broke", "message me on this number", "save this number", "new phone who dis"
+      ]
+    },
+    {
+      "op": "add_category",
+      "category": "delivery_toll_fee",
+      "weight": 40,
+      "hard_signal": true,
+      "description": "Small fees for parcels, customs, tolls or fines",
+      "keywords": [
+        "unpaid road toll", "toll charge", "parcel is held at customs", "held at customs", "customs fee",
+        "redelivery fee", "unpaid redelivery", "pay within 24 hours", "avoid a penalty", "to avoid a",
+        "parcel will be returned"
+      ]
+    },
+    {
+      "op": "add_category",
+      "category": "bank_safe_account",
+      "weight": 50,
+      "hard_signal": true,
+      "description": "Moving money to a 'safe' or 'secure' account",
+      "keywords": [
+        "safe account", "secure account we have set up", "transfer your funds", "move your money",
+        "account has been compromised", "new secure account", "a new payee was added", "new payee"
+      ]
+    },
+    {
+      "op": "add_category",
+      "category": "task_job_scam",
+      "weight": 40,
+      "hard_signal": true,
+      "description": "Paid tasks: liking videos, app reviews, top up to unlock commission",
+      "keywords": [
+        "liking videos", "like videos", "app review tasks", "review tasks", "paid daily",
+        "top up your account", "unlock higher commission", "earn £300", "reply yes to get started", "hiring part time online"
+      ]
+    },
+    { "op": "demote", "phrase": "nhs", "weight": 10 },
+    { "op": "demote", "phrase": "general", "weight": 5 },
+    { "op": "demote", "phrase": "captain", "weight": 5 },
+    { "op": "demote", "phrase": "major", "weight": 5 },
+    { "op": "demote", "phrase": "help me with", "weight": 10 }
+  ]
+}
