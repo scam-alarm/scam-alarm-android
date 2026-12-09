@@ -1,0 +1,140 @@
+{
+  "about": "Tricky texts for the scorer parity check. Made up.",
+  "messages": [
+    {
+      "id": "empty",
+      "kind": "scam",
+      "text": ""
+    },
+    {
+      "id": "spaces",
+      "kind": "scam",
+      "text": "   \t\n  "
+    },
+    {
+      "id": "html",
+      "kind": "scam",
+      "text": "<b>URGENT</b> verify your <a href='x'>account</a> now"
+    },
+    {
+      "id": "curly",
+      "kind": "scam",
+      "text": "Don’t tell anyone, it’s our secret. I’ll pay you back"
+    },
+    {
+      "id": "accents",
+      "kind": "scam",
+      "text": "Café résumé naïve: vérify your accöunt"
+    },
+    {
+      "id": "nbsp",
+      "kind": "scam",
+      "text": "gift card codes now﻿ please"
+    },
+    {
+      "id": "percent",
+      "kind": "scam",
+      "text": "Earn 300% match bonus, 100% guaranteed returns on crypto"
+    },
+    {
+      "id": "ip",
+      "kind": "scam",
+      "text": "Login at http://192.168.10.5/secure to confirm"
+    },
+    {
+      "id": "ip-edge",
+      "kind": "scam",
+      "text": "version 1.2.3.4567 and 10.0.0.1x and a10.0.0.1"
+    },
+    {
+      "id": "links",
+      "kind": "scam",
+      "text": "Visit www.example.co.uk/path and https://sub.Bad.Example:8080/x and royalmail-redeliver.info/pay"
+    },
+    {
+      "id": "odd-links",
+      "kind": "scam",
+      "text": "http://%41bc.com/ and http://0x7f.1/ and https://1.2.3/ and http://a.b.c.d.e.f.museum/x"
+    },
+    {
+      "id": "port-bad",
+      "kind": "scam",
+      "text": "http://site.com:99999/a and http://ok.com:0080/"
+    },
+    {
+      "id": "blocked-domain",
+      "kind": "scam",
+      "text": "Pay now at deep.bad.example/fee"
+    },
+    {
+      "id": "blocked-sender",
+      "kind": "scam",
+      "text": "Your parcel is waiting",
+      "address": " +447700900123 "
+    },
+    {
+      "id": "mismatch",
+      "kind": "scam",
+      "text": "Sign in at paypa1-login.com/verify",
+      "sender_domain": "paypal.com",
+      "display_name": "PayPal Support"
+    },
+    {
+      "id": "display-co",
+      "kind": "scam",
+      "text": "Hello",
+      "sender_domain": "amazon.co.uk",
+      "display_name": "Amazon"
+    },
+    {
+      "id": "loose-order",
+      "kind": "scam",
+      "text": "Cards from the gift shop, buy them and send me the codes"
+    },
+    {
+      "id": "negated",
+      "kind": "scam",
+      "text": "Never share this code with anyone. Do not send the code to me."
+    },
+    {
+      "id": "sentences",
+      "kind": "scam",
+      "text": "I need money. Surgery tomorrow. Send help"
+    },
+    {
+      "id": "stems",
+      "kind": "scam",
+      "text": "studies classes boxes churches wishes dressed running hopped stopped buses analysis paid sent bought won gave given told said lost sold"
+    },
+    {
+      "id": "repeat-words",
+      "kind": "scam",
+      "text": "code code code send send me me me verify verify account account"
+    },
+    {
+      "id": "caps",
+      "kind": "scam",
+      "text": "GIFT CARD URGENT ACT NOW BANK DETAILS"
+    },
+    {
+      "id": "numbers",
+      "kind": "scam",
+      "text": "Call 0800 123 456 or text 12345 for £500"
+    },
+    {
+      "id": "emoji",
+      "kind": "scam",
+      "text": "🎁 gift card 💸 send the codes 😀"
+    },
+    {
+      "id": "turkish",
+      "kind": "scam",
+      "text": "İSTANBUL ı gift card"
+    },
+    {
+      "id": "long",
+      "kind": "scam",
+      "text": "hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent hi mum this is my new number my phone broke can you transfer money urgent"
+    }
+  ]
+}

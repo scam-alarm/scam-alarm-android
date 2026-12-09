@@ -55,6 +55,36 @@ for f in tools/publisher-parity/fixtures/*.json; do
   VER=4 check "$(basename "$f" .json)" "$V2" "$f"
 done
 
+# Scoring: every test-set message and every tricky case, with the bundled rules and with
+# a blocklist added, must give the same score, level and findings.
+same_lines() { # name, then the command for each side runs with output files $WORK/name.kt / .ts
+  local name=$1; shift
+  grep -v '^Picked up ' "$WORK/$name.kt" > "$WORK/$name.kt.clean" || true
+  if diff -q "$WORK/$name.kt.clean" "$WORK/$name.ts" > /dev/null; then echo "same       $name"
+  else echo "DIFFERENT  $name"; diff "$WORK/$name.kt.clean" "$WORK/$name.ts" | head -20; fail=1; fi
+}
+VER=4 run kt "$V2" tools/publisher-parity/fixtures/blocklist.json "$WORK/with-blocklist.json"
+for rules in "$V2" "$WORK/with-blocklist.json"; do
+  for msgs in testset/testset.json tools/publisher-parity/score-cases/cases.json; do
+    name="scores-$(basename "$rules" .json)-$(basename "$msgs" .json)"
+    "$KT" explain-all "$rules" "$msgs" > "$WORK/$name.kt" 2>&1 || true
+    "$DENO" run -q --allow-read tools/publisher-parity/ts_cli.ts explain-all "$rules" "$msgs" > "$WORK/$name.ts" 2>&1 || true
+    same_lines "$name"
+  done
+done
+
+# Test-set evaluation of every proposal: same lines, same exit code.
+for f in proposals/applied/*.json proposals/*.json tools/publisher-parity/fixtures/*.json; do
+  [ -e "$f" ] || continue
+  name="evaluate-$(basename "$f" .json)"
+  kc=0; tc=0
+  "$KT" evaluate "$V2" testset/testset.json "$f" > "$WORK/$name.kt" 2>&1 || kc=$?
+  "$DENO" run -q --allow-read tools/publisher-parity/ts_cli.ts evaluate "$V2" testset/testset.json "$f" > "$WORK/$name.ts" 2>&1 || tc=$?
+  [ "$kc" = 2 ] && [ "$tc" = 2 ] && { echo "same       $name: both refuse it"; continue; }
+  [ "$kc" != "$tc" ] && { echo "DIFFERENT  $name (exit kotlin $kc, typescript $tc)"; fail=1; }
+  same_lines "$name"
+done
+
 # Cross-signing: TypeScript signs, Kotlin verifies.
 "$KT" keygen "$WORK/private.key" "$WORK/public.key" > /dev/null
 "$DENO" run -q --allow-read --allow-write tools/publisher-parity/ts_cli.ts sign "$V2" "$WORK/private.key" "$WORK/v2.sig"

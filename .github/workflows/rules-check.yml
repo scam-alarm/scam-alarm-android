@@ -27,7 +27,7 @@ jobs:
       - name: Publisher type check and tests
         working-directory: backend/supabase
         run: |
-          deno check functions/publish-rules/index.ts
+          deno check functions/publish-rules/index.ts functions/_shared/scorer.ts functions/_shared/evaluate.ts tests/*.ts
           deno test --allow-read tests/
       - name: Publisher matches the Kotlin core
         run: tools/publisher-parity/check.sh

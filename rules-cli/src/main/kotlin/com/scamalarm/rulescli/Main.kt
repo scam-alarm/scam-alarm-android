@@ -10,6 +10,7 @@ import com.scamalarm.core.RuleUpdateValidator
 import com.scamalarm.core.RulesSignature
 import com.scamalarm.core.ScamScorer
 import com.scamalarm.core.ScoringMode
+import com.scamalarm.core.SenderInfo
 import java.io.File
 import java.security.KeyFactory
 import java.security.KeyPairGenerator
@@ -42,6 +43,7 @@ class Cli(private val out: (String) -> Unit) {
             "evaluate" -> evaluate(rest)
             "compare" -> compare(rest)
             "explain" -> explain(rest)
+            "explain-all" -> explainAll(rest)
             "validate" -> validate(rest)
             "apply" -> apply(rest)
             "keygen" -> keygen(rest)
@@ -59,6 +61,7 @@ class Cli(private val out: (String) -> Unit) {
               evaluate <rules.json> <testset.json> [proposal.json]   score the test set; with a proposal, show what changes
               compare <a.json> <b.json> <testset.json>                score the test set with two rules files and show what changes
               explain <rules.json> <text>                             show every keyword and check that a message sets off
+              explain-all <rules.json> <messages.json>                explain every message in a test set (parity check)
               validate <new.json> [current.json]                      run the phone's update checks (not the signature)
               apply <rules.json> <proposal.json> <out.json> [version] apply a proposal; sets the version (default current + 1)
               keygen <private-key-out> <public-key-out>               make a P-256 key pair (keep the private key secret)
@@ -138,7 +141,24 @@ class Cli(private val out: (String) -> Unit) {
     private fun explain(args: List<String>): Int {
         val rules = readRules(arg(args, 0, "rules file"))
         val text = args.drop(1).joinToString(" ").ifBlank { throw IllegalArgumentException("Missing text") }
-        val r = ScamScorer(rules, ScoringMode.MOBILE).score(text)
+        explainResult(ScamScorer(rules, ScoringMode.MOBILE).score(text))
+        return 0
+    }
+
+    /** Every message of a test set; optional sender_domain, display_name and address are used too. */
+    private fun explainAll(args: List<String>): Int {
+        val scorer = ScamScorer(readRules(arg(args, 0, "rules file")), ScoringMode.MOBILE)
+        val root = MiniJson.parse(File(arg(args, 1, "messages file")).readText()) as Map<*, *>
+        (root["messages"] as List<*>).forEach {
+            val m = it as Map<*, *>
+            out("== ${m["id"]}")
+            explainResult(scorer.score(m["text"] as String,
+                SenderInfo(m["sender_domain"] as String?, m["display_name"] as String?, m["address"] as String?)))
+        }
+        return 0
+    }
+
+    private fun explainResult(r: com.scamalarm.core.ScoreResult) {
         out("Score ${r.score} (shown as ${r.displayScore}), ${r.level.name.lowercase()}, hard signal: ${r.hardSignal}")
         r.findings.forEach { f ->
             when (f) {
@@ -147,7 +167,6 @@ class Cli(private val out: (String) -> Unit) {
                 is com.scamalarm.core.HeuristicMatch -> out("  +${f.weight}  ${f.id}")
             }
         }
-        return 0
     }
 
     private fun compare(args: List<String>): Int {
