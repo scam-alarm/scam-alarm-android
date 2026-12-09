@@ -10,7 +10,13 @@ sealed interface Finding {
 }
 
 /** A keyword from the rules matched the message. */
-data class KeywordMatch(val category: String, val phrase: String, override val weight: Int) : Finding
+data class KeywordMatch(
+    val category: String,
+    val phrase: String,
+    override val weight: Int,
+    /** True when it matched loosely (other word order, gaps or endings), phone only. */
+    val loose: Boolean = false,
+) : Finding
 
 /** One of the extra checks fired: [IP_ADDRESS], [LINK_DOMAIN_MISMATCH] or [DISPLAY_NAME_MISMATCH]. */
 data class HeuristicMatch(val id: String, override val weight: Int) : Finding {
@@ -72,12 +78,20 @@ class ScamScorer(
     rules: RuleSet,
     val mode: ScoringMode = ScoringMode.EXTENSION_COMPATIBLE,
 ) {
-    private class CompiledKeyword(val phrase: String, val needle: String, val regex: Regex, val demotedWeight: Int?)
+    private class CompiledKeyword(
+        val phrase: String,
+        val needle: String,
+        val regex: Regex,
+        val demotedWeight: Int?,
+        val loose: LooseMatcher.Pattern?,
+    )
     private class CompiledCategory(val id: String, val weight: Int, val hardSignal: Boolean, val patterns: List<CompiledKeyword>)
 
     val thresholds: Thresholds = rules.thresholds
     private val profile: MobileProfile = rules.mobileProfile ?: MobileProfile()
     private val blocklist: Blocklist = rules.blocklist
+    private val looseMatcher: LooseMatcher? =
+        if (mode == ScoringMode.MOBILE && profile.looseMatching) LooseMatcher(profile.looseExtraWindow) else null
 
     private val compiled: List<CompiledCategory> = rules.categories.map { category ->
         val keywords = when (mode) {
@@ -87,7 +101,9 @@ class ScamScorer(
         // content.js sorts longest first (stable sort), which only affects the order of findings.
         val patterns = keywords.sortedByDescending { it.length }.map {
             val demoted = if (mode == ScoringMode.MOBILE) profile.demotedPhrases[it.lowercase(Locale.ROOT)] else null
-            CompiledKeyword(it, it.lowercase(Locale.ROOT), keywordPattern(it), demoted)
+            // Turned-down chat words match exactly only: they are already noisy.
+            CompiledKeyword(it, it.lowercase(Locale.ROOT), keywordPattern(it), demoted,
+                if (demoted == null) looseMatcher?.pattern(it) else null)
         }
         CompiledCategory(category.id, category.weight, category.hardSignal, patterns)
     }
@@ -130,29 +146,42 @@ class ScamScorer(
         val findings = ArrayList<Finding>()
         var score = 0
         var hard = false
+        val looseText = looseMatcher?.text(normalised)
 
         for (category in compiled) {
             var hits = 0
             var categoryScore = 0.0
-            for (k in category.patterns) {
-                if (!matches(normalised, k)) continue
+            // Exact matches first, then loose ones. A loose match is skipped when a keyword in
+            // this category with the same main words already matched ("gift card" / "gift cards").
+            val exactHits = category.patterns.filter { matches(normalised, it) }
+            val seen = exactHits.mapNotNullTo(HashSet()) { it.loose?.signature }
+            val looseHits = if (looseText == null) emptyList() else category.patterns.filter { k ->
+                k !in exactHits && k.loose != null && k.loose.signature !in seen &&
+                    looseMatcher!!.matches(k.loose, looseText) && seen.add(k.loose.signature)
+            }
+            for (k in exactHits + looseHits) {
+                val loose = k in looseHits
                 val demoted = k.demotedWeight
                 if (demoted != null) {
                     if (demoted > 0) {
                         score += demoted
-                        findings.add(KeywordMatch(category.id, k.phrase, demoted))
+                        findings.add(KeywordMatch(category.id, k.phrase, demoted, loose))
                     }
                     continue
                 }
+                val base = if (loose) category.weight * profile.looseFactor else category.weight.toDouble()
                 // Hard-signal categories (money, codes, logins) add the full weight for every
                 // phrase, as in the extension (Jon, 10 Dec 2026). Others: half for extra hits, capped.
-                val counted = if (category.hardSignal) category.weight.toDouble() else {
-                    val add = if (hits == 0) category.weight.toDouble() else category.weight * profile.repeatHitFactor
+                // Exact hits in money/code/login categories add the full weight, uncapped (Jon).
+                // Loose hits always follow the half-weight and 2x cap rule, so overlapping
+                // phrases matched loosely ("gift card code", "buy gift cards"...) can't pile up.
+                val counted = if (category.hardSignal && !loose) base else {
+                    val add = if (hits == 0) base else base * profile.repeatHitFactor
                     minOf(add, maxOf(category.weight * profile.categoryCapFactor - categoryScore, 0.0))
                 }
                 hits++
                 categoryScore += counted
-                findings.add(KeywordMatch(category.id, k.phrase, Math.round(counted).toInt()))
+                findings.add(KeywordMatch(category.id, k.phrase, Math.round(counted).toInt(), loose))
             }
             if (hits > 0) {
                 score += Math.round(categoryScore).toInt()

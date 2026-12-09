@@ -78,6 +78,12 @@ class RuleUpdateValidatorTest {
         assertTrue(r.any { "soft_cap" in it })
     }
 
+    @Test fun `bad loose matching settings are refused`() {
+        val p = current.mobileProfile!!
+        assertTrue(reasons(current.copy(version = next, mobileProfile = p.copy(looseFactor = 1.5))).any { "loose_matching.factor" in it })
+        assertTrue(reasons(current.copy(version = next, mobileProfile = p.copy(looseExtraWindow = 50))).any { "extra_window" in it })
+    }
+
     @Test fun `a legacy file is refused as an update`() {
         val legacy = RuleSet.loadBundled()
         val bytes = RuleSet::class.java.getResourceAsStream(RuleSet.BUNDLED_RESOURCE)!!.readBytes()

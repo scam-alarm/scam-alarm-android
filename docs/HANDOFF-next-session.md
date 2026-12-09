@@ -39,6 +39,12 @@
   Jon decided: email link + passkey sign-in; one-step "Approve and publish"; small Next.js app on Vercel.
   Waiting for Jon's approval of the preview's look.
 
+- **Loose matching** (branch `loose-matching`, waiting for Jon's approval): phone keywords also match in any order,
+  close together, endings ignored, 75% weight. Jon decided: any order close together; plurals + common endings;
+  75% weight; no category deleting; matching before the admin site. Test set now 89 messages (45 scam / 44 everyday).
+  Exact vs loose: 36 -> 41 scams found, 3 -> 3 everyday flagged (both runs flag the same 3: birthday gift card,
+  "this is my new number", "pay you back for the tickets"). New CLI commands: compare, explain.
+
 ## Decided by Jon (do not reopen)
 - test_content.js not ported (string checks only); scoring tests instead.
 - Required categories: the 16 in test_content.js (incl. fake_software, gambling_spam).

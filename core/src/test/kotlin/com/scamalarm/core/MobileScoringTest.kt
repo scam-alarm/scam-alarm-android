@@ -186,8 +186,8 @@ class MobileScoringTest {
 
         @Test fun `two gift card phrases alone are high on the phone, as in the extension`() {
             val text = "I need you to buy Google Play gift cards for a client and send me the codes, it's urgent"
-            assertEquals(100, scorer.score(text).score)
             assertEquals(RiskLevel.HIGH, scorer.score(text).level)
+            assertEquals(100, scorer.score(text).displayScore)
             assertEquals(100, ScamScorer(RuleSet.loadBundled()).score(text).score)
         }
     }

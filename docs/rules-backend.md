@@ -67,6 +67,8 @@ gradle -q :rules-cli:run --args="evaluate core/src/main/resources/scam_rules_v2.
 | Command | What it does |
 |---|---|
 | `evaluate <rules> <testset> [proposal]` | Scores the test set. With a proposal it lists: newly found scams, newly flagged by mistake, scams no longer found, mistakes fixed, still missed. It fails if anything gets worse or the update checks fail. |
+| `compare <a> <b> <testset>` | Scores the test set with two rules files and shows every change. |
+| `explain <rules> <text>` | Shows every keyword and check a message sets off, marking loose matches. |
 | `validate <new> [current]` | Runs the phone's update checks (not the signature). |
 | `apply <rules> <proposal> <out> [version]` | Writes the new rules with the next version number. |
 | `keygen <private-out> <public-out>` | Makes a P-256 key pair. It never overwrites an existing key. |

@@ -17,7 +17,8 @@ The phone's rules file. The backend publishes it signed. The phone checks it bef
     "soft_cap": 70,
     "display_cap": 100,
     "hard_signal_heuristics": ["link_ip_found", "link_domain_mismatch", "blocklisted_domain", "blocklisted_sender", "web_link"],
-    "demoted_phrases": { "can you help": 0, "wedding": 0 }
+    "demoted_phrases": { "can you help": 0, "wedding": 0 },
+    "loose_matching": { "enabled": true, "factor": 0.75, "extra_window": 3 }
   },
   "blocklist": { "domains": ["royalmail-redeliver.info"], "senders": ["+447700900123"] }
 }
@@ -26,6 +27,15 @@ The phone's rules file. The backend publishes it signed. The phone checks it bef
 ## How the phone scores (mobile mode)
 
 - A keyword counts once, as a whole word. Duplicate keywords count once.
+- **Loose matching** (Jon, 10 Dec 2026): scammers reword, so a keyword the exact check misses can still match:
+  - its main words in any order, within (main words + `extra_window`) words of each other, in one sentence;
+  - small words (the, to, it…) are skipped; me/my/you/your/us/our are not;
+  - simple endings are ignored (codes/coded → code, paid → pay, sent → send);
+  - not when "don't", "never", "not" or "no" comes in the 3 words before;
+  - never for a phrase with one main word ("help me with"), or fewer than two words besides me/you ("you will get");
+  - never for turned-down chat words; never twice for the same words in one category ("gift card" / "gift cards").
+
+  A loose match adds `factor` (75%) of the weight and always follows the half-weight / 2x cap rule, even in hard-signal categories.
 - The first keyword found in a category adds the category's full weight. Each extra one adds `repeat_hit_factor` (half) of it. A category never adds more than `category_cap_factor` (2x) its weight. **Exception:** in a `hard_signal` category (money, codes, logins), every keyword adds the full weight with no cap, as in the extension (Jon, 10 Dec 2026).
 - A demoted phrase adds its own weight instead (0 means it is ignored). It never counts as a repeat hit and never as a hard signal.
 - An IP address adds 30.

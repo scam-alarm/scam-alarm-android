@@ -426,6 +426,114 @@
       "kind": "harmless",
       "text": "Have you seen this? bbc.co.uk/news/uk-12345678",
       "note": ""
+    },
+    {
+      "id": "reword-codes",
+      "kind": "scam",
+      "text": "The codes on the back of the cards, send them to me as soon as you buy them",
+      "note": "reworded scam (loose matching)"
+    },
+    {
+      "id": "reword-gift",
+      "kind": "scam",
+      "text": "Pop to the shop and get 4 Apple cards, gift for a client. Scratch off and send the code",
+      "note": "reworded scam (loose matching)"
+    },
+    {
+      "id": "reword-safe-account",
+      "kind": "scam",
+      "text": "For your safety we have opened a new account. Move all your money there today.",
+      "note": "reworded scam (loose matching)"
+    },
+    {
+      "id": "reword-toll",
+      "kind": "scam",
+      "text": "Toll road charge unpaid. A penalty will be added unless you pay now: toll-pay-uk.co/pay",
+      "note": "reworded scam (loose matching)"
+    },
+    {
+      "id": "reword-invest",
+      "kind": "scam",
+      "text": "Returns are guaranteed, 15% a week. Invest with our crypto platform, my mentor showed me.",
+      "note": "reworded scam (loose matching)"
+    },
+    {
+      "id": "reword-otp",
+      "kind": "scam",
+      "text": "Hi it's me, a code was sent to your phone by mistake, can you send it to me?",
+      "note": "reworded scam (loose matching)"
+    },
+    {
+      "id": "reword-hi-mum",
+      "kind": "scam",
+      "text": "Mum it's me. Phone is broken, this number is new. Need to pay a bill today, can you transfer it?",
+      "note": "reworded scam (loose matching)"
+    },
+    {
+      "id": "reword-parcel",
+      "kind": "scam",
+      "text": "We tried to deliver your parcel. Fee for redelivery is £1.99: parcel-redeliver.info",
+      "note": "reworded scam (loose matching)"
+    },
+    {
+      "id": "never-share-code",
+      "kind": "harmless",
+      "text": "Your Barclays code is 551204. Never share this code with anyone, even us.",
+      "note": "everyday text that shares scam words (loose matching)"
+    },
+    {
+      "id": "pay-you-back-tickets",
+      "kind": "harmless",
+      "text": "I'll pay you back for the concert tickets on Friday!",
+      "note": "everyday text that shares scam words (loose matching)"
+    },
+    {
+      "id": "send-me-photos",
+      "kind": "harmless",
+      "text": "Send me the photos from the party when you get a chance",
+      "note": "everyday text that shares scam words (loose matching)"
+    },
+    {
+      "id": "birthday-gift-card",
+      "kind": "harmless",
+      "text": "Happy birthday love! There's a little gift card in your card x",
+      "note": "everyday text that shares scam words (loose matching)"
+    },
+    {
+      "id": "new-number-real",
+      "kind": "harmless",
+      "text": "Hi everyone, Sam here, this is my new number, please save it",
+      "note": "everyday text that shares scam words (loose matching)"
+    },
+    {
+      "id": "delivery-real-text",
+      "kind": "harmless",
+      "text": "Your parcel was delivered today at 14:05. Photo of where we left it in the app.",
+      "note": "everyday text that shares scam words (loose matching)"
+    },
+    {
+      "id": "bank-app-update",
+      "kind": "harmless",
+      "text": "Update: our app now shows your spending by category. No action needed.",
+      "note": "everyday text that shares scam words (loose matching)"
+    },
+    {
+      "id": "school-money",
+      "kind": "harmless",
+      "text": "Dinner money for next term is due, please pay on ParentPay",
+      "note": "everyday text that shares scam words (loose matching)"
+    },
+    {
+      "id": "code-club",
+      "kind": "harmless",
+      "text": "Code club is on Thursday after school, bring your laptop",
+      "note": "everyday text that shares scam words (loose matching)"
+    },
+    {
+      "id": "lend-drill",
+      "kind": "harmless",
+      "text": "Can I lend your drill this weekend? Will bring it back Sunday",
+      "note": "everyday text that shares scam words (loose matching)"
     }
   ]
 }

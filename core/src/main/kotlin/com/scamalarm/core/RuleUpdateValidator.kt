@@ -58,6 +58,8 @@ class RuleUpdateValidator(
                 if (p.categoryCapFactor < 1.0) reasons += "category_cap_factor must be at least 1"
                 if (p.softCap !in 1 until rules.thresholds.high) reasons += "soft_cap must be below the high threshold"
                 if (p.displayCap < rules.thresholds.high) reasons += "display_cap must be at least the high threshold"
+                if (p.looseFactor !in 0.0..1.0) reasons += "loose_matching.factor must be 0 to 1"
+                if (p.looseExtraWindow !in 0..10) reasons += "loose_matching.extra_window must be 0 to 10"
                 p.demotedPhrases.filterValues { it !in 0..MAX_WEIGHT }.keys.firstOrNull()?.let {
                     reasons += "Demoted phrase \"$it\" has a weight outside 0 to $MAX_WEIGHT"
                 }

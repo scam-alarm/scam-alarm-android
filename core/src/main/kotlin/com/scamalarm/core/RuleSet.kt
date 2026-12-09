@@ -23,7 +23,9 @@ data class Thresholds(val medium: Int = 40, val high: Int = 80) {
  * - the score shown to people is capped at [displayCap];
  * - [demotedPhrases] are chat-noisy keywords: they add their own weight instead of
  *   the category's (0 ignores them), never count as a repeat hit and never as a hard signal;
- * - [hardSignalHeuristics] lists which extra checks count as a hard signal.
+ * - [hardSignalHeuristics] lists which extra checks count as a hard signal;
+ * - [looseMatching]: keywords also match with words in any order, close together, and
+ *   simple endings ignored ([LooseMatcher]); such a match adds [looseFactor] of the weight.
  */
 data class MobileProfile(
     val repeatHitFactor: Double = 0.5,
@@ -32,6 +34,9 @@ data class MobileProfile(
     val displayCap: Int = 100,
     val demotedPhrases: Map<String, Int> = emptyMap(),
     val hardSignalHeuristics: Set<String> = DEFAULT_HARD_SIGNAL_HEURISTICS,
+    val looseMatching: Boolean = true,
+    val looseFactor: Double = 0.75,
+    val looseExtraWindow: Int = 3,
 ) {
     companion object {
         val DEFAULT_HARD_SIGNAL_HEURISTICS: Set<String> = linkedSetOf(
@@ -114,6 +119,11 @@ class RuleSet(
                 "display_cap" to p.displayCap,
                 "hard_signal_heuristics" to p.hardSignalHeuristics.toList(),
                 "demoted_phrases" to LinkedHashMap(p.demotedPhrases),
+                "loose_matching" to linkedMapOf<String, Any?>(
+                    "enabled" to p.looseMatching,
+                    "factor" to p.looseFactor,
+                    "extra_window" to p.looseExtraWindow,
+                ),
             )
         }
         root["blocklist"] = linkedMapOf(
@@ -210,6 +220,11 @@ class RuleSet(
                     hardSignalHeuristics = (p["hard_signal_heuristics"] as? List<*>)?.mapTo(LinkedHashSet()) {
                         it as? String ?: throw IllegalArgumentException("hard_signal_heuristics must be strings")
                     } ?: defaults.hardSignalHeuristics,
+                    looseMatching = (p["loose_matching"] as? Map<*, *>)?.get("enabled") as? Boolean ?: defaults.looseMatching,
+                    looseFactor = numberOf("loose_matching.factor", (p["loose_matching"] as? Map<*, *>)?.get("factor"))
+                        ?: defaults.looseFactor,
+                    looseExtraWindow = (p["loose_matching"] as? Map<*, *>)?.get("extra_window")
+                        ?.let { intOf("loose_matching.extra_window", it) } ?: defaults.looseExtraWindow,
                 )
             }
             val blocklist = (root["blocklist"] as? Map<*, *>)?.let { b ->

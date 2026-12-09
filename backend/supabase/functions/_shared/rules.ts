@@ -20,6 +20,9 @@ export interface MobileProfile {
   displayCap: number;
   hardSignalHeuristics: string[];
   demotedPhrases: Map<string, number>; // Map keeps insertion order for every key
+  looseMatching: boolean;
+  looseFactor: number;
+  looseExtraWindow: number;
 }
 
 export interface RuleSet {
@@ -49,6 +52,9 @@ export function defaultMobileProfile(): MobileProfile {
     displayCap: 100,
     hardSignalHeuristics: ["link_ip_found", "link_domain_mismatch", "blocklisted_domain", "blocklisted_sender", "web_link"],
     demotedPhrases: new Map(),
+    looseMatching: true,
+    looseFactor: 0.75,
+    looseExtraWindow: 3,
   };
 }
 
@@ -110,6 +116,10 @@ export function parseRules(text: string): RuleSet {
       demotedPhrases: new Map(
         Object.entries(p.demoted_phrases ?? {}).map(([k, v]) => [k, wholeNumber(`demoted_phrases.${k}`, v)]),
       ),
+      looseMatching: typeof p.loose_matching?.enabled === "boolean" ? p.loose_matching.enabled : d.looseMatching,
+      looseFactor: p.loose_matching?.factor ?? d.looseFactor,
+      looseExtraWindow: p.loose_matching?.extra_window !== undefined
+        ? wholeNumber("loose_matching.extra_window", p.loose_matching.extra_window) : d.looseExtraWindow,
     };
   }
   const b = root.blocklist ?? {};
@@ -182,6 +192,9 @@ export function toV2Json(r: RuleSet): string {
       ["display_cap", p.displayCap],
       ["hard_signal_heuristics", p.hardSignalHeuristics],
       ["demoted_phrases", p.demotedPhrases],
+      ["loose_matching", new Map<string, unknown>([
+        ["enabled", p.looseMatching], ["factor", p.looseFactor], ["extra_window", p.looseExtraWindow],
+      ])],
     ]));
   }
   root.set("blocklist", new Map([
@@ -311,6 +324,10 @@ export function contentProblems(r: RuleSet, current: RuleSet | null, maxKeywordD
     if (p.categoryCapFactor < 1) reasons.push("category_cap_factor must be at least 1");
     if (!(p.softCap >= 1 && p.softCap < high)) reasons.push("soft_cap must be below the high threshold");
     if (p.displayCap < high) reasons.push("display_cap must be at least the high threshold");
+    if (!(p.looseFactor >= 0 && p.looseFactor <= 1)) reasons.push("loose_matching.factor must be 0 to 1");
+    if (!(Number.isInteger(p.looseExtraWindow) && p.looseExtraWindow >= 0 && p.looseExtraWindow <= 10)) {
+      reasons.push("loose_matching.extra_window must be 0 to 10");
+    }
     for (const [k, w] of p.demotedPhrases) {
       if (w < 0 || w > MAX_WEIGHT) {
         reasons.push(`Demoted phrase "${k}" has a weight outside 0 to ${MAX_WEIGHT}`);

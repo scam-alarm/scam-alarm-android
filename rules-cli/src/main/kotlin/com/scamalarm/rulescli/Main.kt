@@ -40,6 +40,8 @@ class Cli(private val out: (String) -> Unit) {
         val rest = args.drop(1)
         return when (cmd) {
             "evaluate" -> evaluate(rest)
+            "compare" -> compare(rest)
+            "explain" -> explain(rest)
             "validate" -> validate(rest)
             "apply" -> apply(rest)
             "keygen" -> keygen(rest)
@@ -55,6 +57,8 @@ class Cli(private val out: (String) -> Unit) {
             """
             Scam Alarm rules tool
               evaluate <rules.json> <testset.json> [proposal.json]   score the test set; with a proposal, show what changes
+              compare <a.json> <b.json> <testset.json>                score the test set with two rules files and show what changes
+              explain <rules.json> <text>                             show every keyword and check that a message sets off
               validate <new.json> [current.json]                      run the phone's update checks (not the signature)
               apply <rules.json> <proposal.json> <out.json> [version] apply a proposal; sets the version (default current + 1)
               keygen <private-key-out> <public-key-out>               make a P-256 key pair (keep the private key secret)
@@ -120,10 +124,45 @@ class Cli(private val out: (String) -> Unit) {
         val proposal = Proposal.parse(File(proposalPath).readText())
         val proposed = proposal.applyTo(rules)
         val problems = RuleUpdateValidator.contentProblems(proposed.copy(version = rules.version + 1), rules)
-        val after = score(proposed, messages)
         out("")
         out("Proposal ${proposal.id}: ${proposal.summary}")
-        summary("With proposal", after)
+        val regressions = changes("With proposal", now, score(proposed, messages))
+        out("")
+        if (problems.isEmpty()) out("Update checks: pass") else {
+            out("Update checks: FAIL")
+            problems.forEach { out("  - $it") }
+        }
+        return if (problems.isEmpty() && regressions == 0) 0 else 1
+    }
+
+    private fun explain(args: List<String>): Int {
+        val rules = readRules(arg(args, 0, "rules file"))
+        val text = args.drop(1).joinToString(" ").ifBlank { throw IllegalArgumentException("Missing text") }
+        val r = ScamScorer(rules, ScoringMode.MOBILE).score(text)
+        out("Score ${r.score} (shown as ${r.displayScore}), ${r.level.name.lowercase()}, hard signal: ${r.hardSignal}")
+        r.findings.forEach { f ->
+            when (f) {
+                is com.scamalarm.core.KeywordMatch ->
+                    out("  +${f.weight}  ${f.category}: \"${f.phrase}\"${if (f.loose) " (loose)" else ""}")
+                is com.scamalarm.core.HeuristicMatch -> out("  +${f.weight}  ${f.id}")
+            }
+        }
+        return 0
+    }
+
+    private fun compare(args: List<String>): Int {
+        val a = readRules(arg(args, 0, "first rules file"))
+        val b = readRules(arg(args, 1, "second rules file"))
+        val messages = loadTestSet(arg(args, 2, "test set"))
+        val now = score(a, messages)
+        summary("First rules", now)
+        changes("Second rules", now, score(b, messages))
+        return 0
+    }
+
+    /** Prints what changes between two runs; returns how many messages got worse. */
+    private fun changes(label: String, now: List<Outcome>, after: List<Outcome>): Int {
+        summary(label, after)
         val pairs = now.zip(after)
         fun section(title: String, list: List<Pair<Outcome, Outcome>>) {
             out("")
@@ -136,13 +175,8 @@ class Cli(private val out: (String) -> Unit) {
         section("Scams no longer found", pairs.filter { (a, b) -> a.message.isScam && a.flagged && !b.flagged })
         section("Mistakes fixed", pairs.filter { (a, b) -> !a.message.isScam && a.flagged && !b.flagged })
         section("Still missed", pairs.filter { (_, b) -> b.message.isScam && !b.flagged })
-        out("")
-        if (problems.isEmpty()) out("Update checks: pass") else {
-            out("Update checks: FAIL")
-            problems.forEach { out("  - $it") }
-        }
-        val regressions = pairs.count { (a, b) -> a.correct && !b.correct }
-        return if (problems.isEmpty() && regressions == 0) 0 else 1
+        section("Score changed, same result", pairs.filter { (a, b) -> a.flagged == b.flagged && a.score != b.score })
+        return pairs.count { (a, b) -> a.correct && !b.correct }
     }
 
     // ---- validate / apply ----------------------------------------------------------------

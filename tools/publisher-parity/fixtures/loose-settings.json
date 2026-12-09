@@ -1,0 +1,11 @@
+{
+  "id": "loose-settings",
+  "summary": "parity fixture",
+  "changes": [
+    {
+      "op": "demote",
+      "phrase": "Lend Money",
+      "weight": 5
+    }
+  ]
+}

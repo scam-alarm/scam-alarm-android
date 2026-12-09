@@ -2364,6 +2364,11 @@
       "captain": 5,
       "major": 5,
       "help me with": 10
+    },
+    "loose_matching": {
+      "enabled": true,
+      "factor": 0.75,
+      "extra_window": 3
     }
   },
   "blocklist": {
