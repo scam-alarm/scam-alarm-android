@@ -1,0 +1,21 @@
+{
+  "id": "demote-existing-and-new",
+  "summary": "parity fixture",
+  "changes": [
+    {
+      "op": "demote",
+      "phrase": "wedding",
+      "weight": 5
+    },
+    {
+      "op": "demote",
+      "phrase": "  300  ",
+      "weight": 0
+    },
+    {
+      "op": "demote",
+      "phrase": "Hi\tThere",
+      "weight": 3
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "error-unknown-category",
+  "summary": "parity fixture",
+  "changes": [
+    {
+      "op": "set_weight",
+      "category": "nope",
+      "weight": 5
+    }
+  ]
+}

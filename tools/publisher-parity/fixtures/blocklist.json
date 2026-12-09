@@ -1,0 +1,22 @@
+{
+  "id": "blocklist",
+  "summary": "parity fixture",
+  "changes": [
+    {
+      "op": "blocklist_add",
+      "domains": [
+        " Bad.Example ",
+        "a.example"
+      ],
+      "senders": [
+        "+447700900123"
+      ]
+    },
+    {
+      "op": "blocklist_remove",
+      "domains": [
+        "a.example"
+      ]
+    }
+  ]
+}

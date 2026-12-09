@@ -21,6 +21,16 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Publisher type check and tests
+        working-directory: backend/supabase
+        run: |
+          deno check functions/publish-rules/index.ts
+          deno test --allow-read tests/
+      - name: Publisher matches the Kotlin core
+        run: tools/publisher-parity/check.sh
       - name: Core and rules tool tests
         run: ./gradlew --no-daemon :core:test :rules-cli:test
       - name: Check the bundled phone rules

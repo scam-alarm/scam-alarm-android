@@ -1,0 +1,4 @@
+# Only the settings this repo needs. The Supabase CLI reads this when deploying from backend/.
+[functions.publish-rules]
+# The function checks callers itself: admins by their login, the daily job by its secret.
+verify_jwt = false

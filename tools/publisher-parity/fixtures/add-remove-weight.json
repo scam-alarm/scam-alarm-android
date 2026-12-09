@@ -1,0 +1,26 @@
+{
+  "id": "add-remove-weight",
+  "summary": "parity fixture",
+  "changes": [
+    {
+      "op": "add_keywords",
+      "category": "gift_card_scam",
+      "keywords": [
+        "Steam Card Codes",
+        "gift cards"
+      ]
+    },
+    {
+      "op": "remove_keywords",
+      "category": "identity_red_flags",
+      "keywords": [
+        "CAPTAIN"
+      ]
+    },
+    {
+      "op": "set_weight",
+      "category": "urgency_tactics",
+      "weight": 20
+    }
+  ]
+}

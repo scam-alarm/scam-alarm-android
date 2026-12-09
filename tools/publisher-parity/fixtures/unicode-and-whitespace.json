@@ -1,0 +1,19 @@
+{
+  "id": "unicode-and-whitespace",
+  "summary": "parity fixture",
+  "changes": [
+    {
+      "op": "add_category",
+      "category": "unicode_test",
+      "weight": 30,
+      "hard_signal": true,
+      "description": "Café \"quotes\" \\ back\nslash",
+      "keywords": [
+        "  Café\tBonus  ",
+        "ÉTÉ offer",
+        "café bonus",
+        "emoji 🎁 gift"
+      ]
+    }
+  ]
+}

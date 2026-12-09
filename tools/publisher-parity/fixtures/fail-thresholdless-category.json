@@ -1,0 +1,12 @@
+{
+  "id": "fail-thresholdless-category",
+  "summary": "parity fixture",
+  "changes": [
+    {
+      "op": "add_category",
+      "category": "empty_cat",
+      "weight": 0,
+      "keywords": []
+    }
+  ]
+}

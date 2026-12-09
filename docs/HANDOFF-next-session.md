@@ -27,6 +27,12 @@
   - Jon approved the 5 phone categories + 5 demotes (fixed 'earn 300', dropped 'to avoid a'): bundled rules are now v2.
     `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 
+- **Publisher** (`backend/supabase/functions/publish-rules/`): bootstrap / publish / rollback / daily.
+  Writes `v<N>/rules.json` (immutable) then `manifest.json` (version, path, signature, sha256).
+  TypeScript copy of apply + checks in `_shared/rules.ts`; `tools/publisher-parity/check.sh` proves it matches Kotlin
+  byte for byte (11 cases + cross-signing). 13 Deno tests with an in-memory store. Daily cron: `0002_daily_publish.sql`.
+  Jon decided: TS copy + parity test; daily automatic blocklist publish; rollback = old rules, new version, live blocklist.
+
 ## Decided by Jon (do not reopen)
 - test_content.js not ported (string checks only); scoring tests instead.
 - Required categories: the 16 in test_content.js (incl. fake_software, gambling_spam).
@@ -53,8 +59,8 @@
 1. Jon creates "scam-alarm-rules" (London) by hand and pastes the SQL (steps in docs/rules-backend.md).
    Claude does not connect to that project.
 2. Get Jon's answers on the open questions above (multiple-choice question tool).
-3. Then: publisher Edge Function (signs with the key in Supabase secrets), review screen at admin.scam-alarm.com
-   (preview first), app download step.
+3. Jon sets up the publisher (keygen, secrets, deploy, daily job: docs/rules-backend.md) and sends the PUBLIC key.
+4. Then: review screen at admin.scam-alarm.com (preview first), app download step (reads manifest.json).
 
 ## How Jon works
 - Always ask questions with the multiple-choice question tool.

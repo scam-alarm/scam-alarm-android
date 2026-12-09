@@ -1,0 +1,14 @@
+{
+  "id": "error-duplicate-category",
+  "summary": "parity fixture",
+  "changes": [
+    {
+      "op": "add_category",
+      "category": "gift_card_scam",
+      "weight": 5,
+      "keywords": [
+        "x"
+      ]
+    }
+  ]
+}

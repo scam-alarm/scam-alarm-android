@@ -1,0 +1,11 @@
+{
+  "id": "fail-weight",
+  "summary": "parity fixture",
+  "changes": [
+    {
+      "op": "set_weight",
+      "category": "gift_card_scam",
+      "weight": 500
+    }
+  ]
+}
