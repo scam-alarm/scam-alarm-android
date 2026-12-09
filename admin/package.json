@@ -1,0 +1,30 @@
+{
+  "name": "scam-alarm-admin",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "sync": "node scripts/sync-shared.mjs",
+    "predev": "node scripts/sync-shared.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/sync-shared.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "node scripts/sync-shared.mjs && tsc --noEmit",
+    "pretest": "node scripts/sync-shared.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/space-mono": "^5.3.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

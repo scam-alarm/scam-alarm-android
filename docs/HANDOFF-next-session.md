@@ -26,7 +26,8 @@
     hard-signal categories add the full weight for every phrase (gift card text = 100, high).
   - Jon approved the 5 phone categories + 5 demotes (fixed 'earn 300', dropped 'to avoid a'): bundled rules are now v2.
   - Jon approved proposal 0003 (9 Dec 2026): turned down 'gift card', 'i'll pay you back', 'this is my new number', 'my new number', 'save this number'. Bundled rules are now version 3 (file name stays scam_rules_v2.json = format 2). Test set: 41/45 scams found, 0/44 everyday texts flagged. Hi Mum/Dad new-number examples now Medium (70), not High; Jon accepted this.
-  - Next: build admin.scam-alarm.com (Next.js on Vercel) from the approved preview. Rules screen note must say keywords match in any order, words close together, endings ignored.
+  - Admin site built (branch admin-site): `admin/` Next.js, practice mode without Supabase settings, sign-in = email link + passkey every time (`0003_admin_passkey.sql`: is_admin() needs aal2). Test-set results from a TypeScript copy of the phone scoring (`_shared/scorer.ts`, `evaluate.ts`), parity-checked against Kotlin in CI. Setup steps for Jon: `docs/admin-site.md`.
+  - Known limits: hard-signal switch only on new categories; no Test set screen (testset.json via git); real sign-in untested until Jon's Supabase project exists.
     `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 
 - **Publisher** (`backend/supabase/functions/publish-rules/`): bootstrap / publish / rollback / daily.
