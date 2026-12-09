@@ -20,9 +20,9 @@ run() { # side base proposal out
   local side=$1 base=$2 prop=$3 out=$4 code=0
   # The JVM may print "Picked up JAVA_TOOL_OPTIONS ..." on some machines: not part of the output.
   if [ "$side" = kt ]; then
-    "$KT" apply "$base" "$prop" "$out" 3 > "$out.raw" 2>&1 || code=$?
+    "$KT" apply "$base" "$prop" "$out" "$VER" > "$out.raw" 2>&1 || code=$?
     grep -v '^Picked up ' "$out.raw" > "$out.log" || true
-  else "$DENO" run -q --allow-read --allow-write tools/publisher-parity/ts_cli.ts apply "$base" "$prop" "$out" 3 > "$out.log" 2>&1 || code=$?
+  else "$DENO" run -q --allow-read --allow-write tools/publisher-parity/ts_cli.ts apply "$base" "$prop" "$out" "$VER" > "$out.log" 2>&1 || code=$?
   fi
   echo "$code" > "$out.code"
 }
@@ -43,14 +43,16 @@ check() { # name base proposal
   echo "same       $name: $(head -1 "$WORK/$name.kt.json.log")"
 }
 
-check approved-0002-on-v1 "$WORK/v1-migrated.json" proposals/applied/0002-mobile-categories.json
-# The approved proposal must rebuild the bundled v2 file (apart from the version number).
-sed 's/"version": 3,/"version": 2,/' "$WORK/approved-0002-on-v1.ts.json" | cmp -s - "$V2" \
-  && echo "same       TypeScript rebuilds the bundled v2 file exactly" \
-  || { echo "DIFFERENT  TypeScript does not rebuild the bundled v2 file"; fail=1; }
+# Each approved proposal sets the next version, as the publisher does.
+VER=2 check approved-0002-on-v1 "$WORK/v1-migrated.json" proposals/applied/0002-mobile-categories.json
+VER=3 check approved-0003-on-0002 "$WORK/approved-0002-on-v1.ts.json" proposals/applied/0003-fewer-false-alarms.json
+# The approved proposals, in order, must rebuild the bundled rules file (version 3).
+cmp -s "$WORK/approved-0003-on-0002.ts.json" "$V2" \
+  && echo "same       TypeScript rebuilds the bundled rules file exactly" \
+  || { echo "DIFFERENT  TypeScript does not rebuild the bundled rules file"; fail=1; }
 
 for f in tools/publisher-parity/fixtures/*.json; do
-  check "$(basename "$f" .json)" "$V2" "$f"
+  VER=4 check "$(basename "$f" .json)" "$V2" "$f"
 done
 
 # Cross-signing: TypeScript signs, Kotlin verifies.

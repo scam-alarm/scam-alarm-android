@@ -12,7 +12,7 @@ class RuleSetV2Test {
 
     @Test fun `bundled v2 starts with the extension's categories and keywords in the same order`() {
         val v1 = RuleSet.loadBundled()
-        assertEquals(2, v2.version)
+        assertEquals(3, v2.version)
         assertEquals(v1.categories.map { it.copy(hardSignal = false) }, v2.categories.take(25).map { it.copy(hardSignal = false) })
     }
 
@@ -42,7 +42,9 @@ class RuleSetV2Test {
         assertEquals(70, p.softCap)
         assertEquals(100, p.displayCap)
         assertEquals(
-            mapOf("can you help" to 0, "wedding" to 0, "nhs" to 10, "general" to 5, "captain" to 5, "major" to 5, "help me with" to 10),
+            mapOf("can you help" to 0, "wedding" to 0, "nhs" to 10, "general" to 5, "captain" to 5, "major" to 5, "help me with" to 10,
+                // Proposal 0003, approved by Jon
+                "gift card" to 15, "i'll pay you back" to 15, "this is my new number" to 15, "my new number" to 5, "save this number" to 5),
             p.demotedPhrases,
         )
         assertEquals(Thresholds(40, 80), v2.thresholds)

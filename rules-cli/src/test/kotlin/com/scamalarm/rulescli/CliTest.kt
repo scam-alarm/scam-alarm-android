@@ -22,12 +22,16 @@ class CliTest {
         return code to lines.joinToString("\n")
     }
 
-    @Test fun `migrate-v1 then the approved proposal rebuilds exactly the bundled v2 file`() {
+    @Test fun `migrate-v1 then the approved proposals in order rebuild exactly the bundled rules file`() {
         val first = File(dir, "v1-migrated.json")
-        val second = File(dir, "v2.json")
         assertEquals(0, run("migrate-v1", v1, first.path).first)
-        assertEquals(0, run("apply", first.path, approved, second.path).first)
-        assertEquals(File(v2).readText(), second.readText())
+        var current = first
+        File(approved).parentFile.listFiles { f -> f.name.endsWith(".json") }!!.sortedBy { it.name }.forEach { p ->
+            val next = File(dir, "after-${p.name}")
+            assertEquals(0, run("apply", current.path, p.path, next.path).first)
+            current = next
+        }
+        assertEquals(File(v2).readText(), current.readText())
     }
 
     @Test fun `keygen, sign and verify work together, and a changed file fails`() {
@@ -73,7 +77,7 @@ class CliTest {
         }
         val out = File(dir, "v2-next.json")
         assertEquals(0, run("apply", v2, small.path, out.path).first)
-        assertEquals(3, RuleSet.parse(out.readText()).version)
+        assertEquals(RuleSet.parse(File(v2).readText()).version + 1, RuleSet.parse(out.readText()).version)
         assertEquals(0, run("validate", out.path, v2).first)
         assertEquals(1, run("validate", v2, out.path).first)
     }

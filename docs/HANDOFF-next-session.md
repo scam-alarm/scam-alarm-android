@@ -19,12 +19,14 @@
     `RulesSignature` (ECDSA P-256, raw r||s or DER), `RuleUpdateValidator`, `Proposal`, `MiniJson.stringify`.
   - `scam_rules_v2.json` = extension keywords + mobile profile (made by `migrate-v1`). The v1 file stays for parity.
   - `rules-cli/`: evaluate / validate / apply / keygen / sign / verify / migrate-v1.
-  - `testset/testset.json` (71 made-up messages), `proposals/applied/0002-mobile-categories.json` (approved by Jon, now rules v2).
+  - `testset/testset.json` (89 made-up messages), `proposals/applied/0002-mobile-categories.json` (approved by Jon, now rules v2).
   - `backend/supabase/migrations/0001_rules_backend.sql` (checked in PGlite: re-runnable, RLS, auto-live blocklist).
   - `.github/workflows/rules-check.yml`. Docs: `docs/rules-backend.md`, `docs/rules-format-v2.md`.
   - Jon decided (10 Dec): hard-signal categories = the 7 set by migrate-v1; any web link is a hard signal;
     hard-signal categories add the full weight for every phrase (gift card text = 100, high).
   - Jon approved the 5 phone categories + 5 demotes (fixed 'earn 300', dropped 'to avoid a'): bundled rules are now v2.
+  - Jon approved proposal 0003 (9 Dec 2026): turned down 'gift card', 'i'll pay you back', 'this is my new number', 'my new number', 'save this number'. Bundled rules are now version 3 (file name stays scam_rules_v2.json = format 2). Test set: 41/45 scams found, 0/44 everyday texts flagged. Hi Mum/Dad new-number examples now Medium (70), not High; Jon accepted this.
+  - Next: build admin.scam-alarm.com (Next.js on Vercel) from the approved preview. Rules screen note must say keywords match in any order, words close together, endings ignored.
     `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 
 - **Publisher** (`backend/supabase/functions/publish-rules/`): bootstrap / publish / rollback / daily.

@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "version": 2,
+  "version": 3,
   "published_at": null,
   "thresholds": {
     "medium": 40,
@@ -2363,7 +2363,12 @@
       "general": 5,
       "captain": 5,
       "major": 5,
-      "help me with": 10
+      "help me with": 10,
+      "gift card": 15,
+      "i'll pay you back": 15,
+      "this is my new number": 15,
+      "my new number": 5,
+      "save this number": 5
     },
     "loose_matching": {
       "enabled": true,

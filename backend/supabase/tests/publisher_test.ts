@@ -6,6 +6,8 @@ import {
 import { type Blocklist, handle, MANIFEST_PATH, type Store, type VersionRow } from "../functions/publish-rules/publisher.ts";
 
 const bundledText = await Deno.readTextFile(new URL("../../../core/src/main/resources/scam_rules_v2.json", import.meta.url));
+// The bundled rules' own version: every version below counts from it.
+const B = parseRules(bundledText).version;
 const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]);
 const verify = (bytes: Uint8Array<ArrayBuffer>, sig: string) =>
   crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pair.publicKey, Uint8Array.from(atob(sig), (c) => c.charCodeAt(0)), bytes);
@@ -59,12 +61,12 @@ Deno.test("reading and writing the bundled rules gives the same bytes as Kotlin 
   assertEquals(toV2Json(parseRules(bundledText)), bundledText);
 });
 
-Deno.test("bootstrap publishes the bundled rules as version 2 with a valid signature", async () => {
+Deno.test("bootstrap publishes the bundled rules at their own version with a valid signature", async () => {
   const s = await bootstrapped();
   const m = s.manifest();
-  assertEquals(m.version, 2);
-  assertEquals(m.rules, "v2/rules.json");
-  assert(await verify(s.files.get("v2/rules.json")!, m.signature));
+  assertEquals(m.version, B);
+  assertEquals(m.rules, `v${B}/rules.json`);
+  assert(await verify(s.files.get(`v${B}/rules.json`)!, m.signature));
   assertEquals(s.published().publishedAt, "2026-12-10T09:30:00Z");
   assertEquals(s.writes.at(-1), MANIFEST_PATH); // manifest last
 });
@@ -83,7 +85,7 @@ Deno.test("an approved proposal is published as the next version and marked publ
   ] });
   const r = await handle({ action: "publish", proposal_id: "p1" }, s, pair.privateKey, "jon", now, verify);
   assert(r.ok && r.changed);
-  assertEquals(s.manifest().version, 3);
+  assertEquals(s.manifest().version, B + 1);
   const rules = s.published();
   assert(rules.categories.find((c) => c.id === "gift_card_scam")!.keywords.includes("steam card codes"));
   assertEquals(rules.blocklist.domains, ["bad.example"]);
@@ -97,7 +99,7 @@ Deno.test("proposals that are not approved are refused", async () => {
   s.proposals.set("p2", { id: "p2", slug: "x", status: "pending", changes: [] });
   const r = await handle({ action: "publish", proposal_id: "p2" }, s, pair.privateKey, "jon", now, verify);
   assertEquals(r.ok, false);
-  assertEquals(s.manifest().version, 2);
+  assertEquals(s.manifest().version, B);
 });
 
 Deno.test("a proposal failing the update checks publishes nothing", async () => {
@@ -129,13 +131,13 @@ Deno.test("rollback republishes an old version's rules as a new version with tod
   s.proposals.set("p1", { id: "p1", slug: "w", status: "approved", changes: [{ op: "set_weight", category: "urgency_tactics", weight: 30 }] });
   await handle({ action: "publish", proposal_id: "p1" }, s, pair.privateKey, "jon", now, verify);
   s.blocklist.set("domain:feed.example", "live");
-  const r = await handle({ action: "rollback", version: 2 }, s, pair.privateKey, "jon", now, verify);
+  const r = await handle({ action: "rollback", version: B }, s, pair.privateKey, "jon", now, verify);
   assert(r.ok && r.changed);
-  assertEquals(s.manifest().version, 4);
+  assertEquals(s.manifest().version, B + 2);
   const rules = s.published();
   assertEquals(rules.categories.find((c) => c.id === "urgency_tactics")!.weight, 15);
   assertEquals(rules.blocklist.domains, ["feed.example"]);
-  assertEquals(s.versions.at(-1)!.notes, "Rollback to version 2");
+  assertEquals(s.versions.at(-1)!.notes, `Rollback to version ${B}`);
 });
 
 Deno.test("daily publish only makes a version when the live blocklist changed", async () => {
@@ -150,7 +152,7 @@ Deno.test("daily publish only makes a version when the live blocklist changed", 
   s.blocklist.set("sender:+447700900123", "removed");
   await handle({ action: "daily" }, s, pair.privateKey, null, now, verify);
   assertEquals(s.published().blocklist.senders, []);
-  assertEquals(s.manifest().version, 4);
+  assertEquals(s.manifest().version, B + 2);
 });
 
 Deno.test("a signing key that does not match the app's public key publishes nothing", async () => {
@@ -163,10 +165,10 @@ Deno.test("a signing key that does not match the app's public key publishes noth
 
 Deno.test("checks match the phone: missing category, version, keyword drop", () => {
   const rules = parseRules(bundledText);
-  const fewer = { ...rules, version: 3, categories: rules.categories.filter((c) => c.id !== "gift_card_scam") };
+  const fewer = { ...rules, version: B + 1, categories: rules.categories.filter((c) => c.id !== "gift_card_scam") };
   assertMatch(contentProblems(fewer, rules).join("|"), /Required categories missing: gift_card_scam/);
-  assertMatch(contentProblems(rules, rules).join("|"), /Version 2 is not newer than 2/);
-  const halved = { ...rules, version: 3, categories: rules.categories.map((c) => ({ ...c, keywords: c.keywords.slice(0, Math.max(1, Math.floor(c.keywords.length / 2))) })) };
+  assertMatch(contentProblems(rules, rules).join("|"), new RegExp(`Version ${B} is not newer than ${B}`));
+  const halved = { ...rules, version: B + 1, categories: rules.categories.map((c) => ({ ...c, keywords: c.keywords.slice(0, Math.max(1, Math.floor(c.keywords.length / 2))) })) };
   assertMatch(contentProblems(halved, rules).join("|"), /Keyword count drops from 2096 to \d+ \(more than 20%\)/);
 });
 
@@ -181,5 +183,5 @@ Deno.test("checkChanges refuses unknown or malformed changes", () => {
 Deno.test("a WebCrypto signature is 64 bytes raw r||s", async () => {
   const sig = await signRawBase64(new TextEncoder().encode("x"), pair.privateKey);
   assertEquals(atob(sig).length, 64);
-  assertEquals(applyChanges(parseRules(bundledText), []).version, 2);
+  assertEquals(applyChanges(parseRules(bundledText), []).version, B);
 });

@@ -1,7 +1,7 @@
 {
   "id": "0003-fewer-false-alarms",
   "summary": "Turn down 4 phrases that flag everyday texts: a gift card in a birthday card, 'this is my new number', 'I'll pay you back'.",
-  "source": "Drafted by Claude for Jon after the loose matching test run, 10 Dec 2026. Not approved.",
+  "source": "Drafted by Claude for Jon after the loose matching test run, 10 Dec 2026. Approved by Jon, 9 Dec 2026.",
   "changes": [
     { "op": "demote", "phrase": "gift card", "weight": 15 },
     { "op": "demote", "phrase": "i'll pay you back", "weight": 15 },

@@ -157,6 +157,17 @@ class LooseMatchingTest {
             assertTrue(scorer.score("Pop to the shop and get 4 Apple cards, gift for a client. Scratch off and send the code").level != RiskLevel.LOW)
         }
 
+        @Test fun `everyday texts from proposal 0003 stay low`() {
+            assertEquals(RiskLevel.LOW, scorer.score("Happy birthday love! There's a little gift card in your card x").level)
+            assertEquals(RiskLevel.LOW, scorer.score("I'll pay you back for the concert tickets on Friday!").level)
+            assertEquals(RiskLevel.LOW, scorer.score("Hi everyone, Sam here, this is my new number, please save it").level)
+        }
+
+        @Test fun `hi mum new number scams still warn after proposal 0003`() {
+            val r = scorer.score("Hi Mum, it's me, I dropped my phone in the toilet so this is my new number. Can you help me with a bill? I need to pay it today, I'll pay you back tomorrow x")
+            assertEquals(RiskLevel.MEDIUM, r.level)
+        }
+
         @Test fun `real security code texts stay low`() {
             assertEquals(RiskLevel.LOW, scorer.score("Your Barclays code is 551204. Never share this code with anyone, even us.").level)
             assertEquals(RiskLevel.LOW, scorer.score("Your WhatsApp code is 482-913. Don't share this code with anyone.").level)
