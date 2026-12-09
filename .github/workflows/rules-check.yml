@@ -2,7 +2,7 @@ name: Rules check
 
 on:
   push:
-    branches: [main, "step-*"]
+    branches: ["**"]
   pull_request:
 
 jobs:
