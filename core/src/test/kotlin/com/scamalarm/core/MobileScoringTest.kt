@@ -18,15 +18,21 @@ class MobileScoringTest {
     @Nested
     inner class RepeatHits {
         @Test fun `the second hit in a category adds half the weight`() {
-            val r = mobile(cat("money", 40, "bitcoin", "wallet", hard = true)).score("bitcoin wallet")
+            val r = mobile(cat("love", 40, "soulmate", "destiny")).score("soulmate destiny")
             assertEquals(60, r.score)
             assertEquals(listOf(40, 20), r.findings.filterIsInstance<KeywordMatch>().map { it.weight })
         }
 
         @Test fun `a category never adds more than twice its weight`() {
-            val r = mobile(cat("money", 40, "a1", "a2", "a3", "a4", "a5", hard = true)).score("a1 a2 a3 a4 a5")
-            assertEquals(80, r.score)
-            assertEquals(listOf(40, 20, 20, 0, 0), r.findings.filterIsInstance<KeywordMatch>().map { it.weight })
+            val r = mobile(cat("love", 30, "a1", "a2", "a3", "a4", "a5")).score("a1 a2 a3 a4 a5")
+            assertEquals(60, r.score)
+            assertEquals(listOf(30, 15, 15, 0, 0), r.findings.filterIsInstance<KeywordMatch>().map { it.weight })
+        }
+
+        @Test fun `in a hard-signal category every hit adds the full weight, uncapped`() {
+            val r = mobile(cat("money", 40, "a1", "a2", "a3", hard = true)).score("a1 a2 a3")
+            assertEquals(120, r.score)
+            assertEquals(listOf(40, 40, 40), r.findings.filterIsInstance<KeywordMatch>().map { it.weight })
         }
 
         @Test fun `separate categories add in full`() {
@@ -36,7 +42,7 @@ class MobileScoringTest {
 
         @Test fun `half weights round to the nearest whole point per category`() {
             // 25 + 12.5 = 37.5 -> 38
-            assertEquals(38, mobile(cat("id", 25, "general", "captain", hard = true)).score("general captain").score)
+            assertEquals(38, mobile(cat("id", 25, "general", "captain")).score("general captain").score)
         }
 
         @Test fun `extension mode still adds the full weight for every hit`() {
@@ -163,10 +169,10 @@ class MobileScoringTest {
             assertEquals(RiskLevel.HIGH, r.level)
         }
 
-        @Test fun `two hits in one category alone stop at medium on the phone (spec rule, raised with Jon)`() {
+        @Test fun `two gift card phrases alone are high on the phone, as in the extension`() {
             val text = "I need you to buy Google Play gift cards for a client and send me the codes, it's urgent"
-            assertEquals(75, scorer.score(text).score)
-            assertEquals(RiskLevel.MEDIUM, scorer.score(text).level)
+            assertEquals(100, scorer.score(text).score)
+            assertEquals(RiskLevel.HIGH, scorer.score(text).level)
             assertEquals(100, ScamScorer(RuleSet.loadBundled()).score(text).score)
         }
     }

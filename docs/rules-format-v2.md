@@ -26,7 +26,7 @@ The phone's rules file. The backend publishes it signed. The phone checks it bef
 ## How the phone scores (mobile mode)
 
 - A keyword counts once, as a whole word. Duplicate keywords count once.
-- The first keyword found in a category adds the category's full weight. Each extra one adds `repeat_hit_factor` (half) of it. A category never adds more than `category_cap_factor` (2x) its weight.
+- The first keyword found in a category adds the category's full weight. Each extra one adds `repeat_hit_factor` (half) of it. A category never adds more than `category_cap_factor` (2x) its weight. **Exception:** in a `hard_signal` category (money, codes, logins), every keyword adds the full weight with no cap, as in the extension (Jon, 10 Dec 2026).
 - A demoted phrase adds its own weight instead (0 means it is ignored). It never counts as a repeat hit and never as a hard signal.
 - An IP address adds 30.
 - A blocklisted web domain (the domain itself or any subdomain) or a blocklisted sender adds the high threshold, so the message is high.

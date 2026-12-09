@@ -22,8 +22,9 @@
   - `testset/testset.json` (71 made-up messages), `proposals/example-mobile-categories.json` (DRAFT, not approved).
   - `backend/supabase/migrations/0001_rules_backend.sql` (checked in PGlite: re-runnable, RLS, auto-live blocklist).
   - `.github/workflows/rules-check.yml`. Docs: `docs/rules-backend.md`, `docs/rules-format-v2.md`.
-  - Open questions for Jon: which categories are hard signals; any web link as a hard signal; a single category
-    with 2 hits (e.g. gift cards) is medium on the phone (75) vs high in the extension (100); approve the draft proposal.
+  - Jon decided (10 Dec): hard-signal categories = the 7 set by migrate-v1; any web link is a hard signal;
+    hard-signal categories add the full weight for every phrase (gift card text = 100, high).
+  - Open: Jon is reviewing the draft proposal's keywords before approving.
 
 ## Decided by Jon (do not reopen)
 - test_content.js not ported (string checks only); scoring tests instead.

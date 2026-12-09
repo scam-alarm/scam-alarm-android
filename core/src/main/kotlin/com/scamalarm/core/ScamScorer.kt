@@ -61,7 +61,8 @@ data class SenderInfo(
  * brand adds 25. The score is not capped.
  *
  * Mobile mode (spec, Tech tab): duplicate keywords count once; extra hits in one
- * category add half the weight each, up to 2x the weight; chat-noisy phrases are
+ * category add half the weight each, up to 2x the weight, except in hard-signal
+ * categories, where every hit adds the full weight; chat-noisy phrases are
  * demoted; blocklisted web domains and senders add a high-level weight; with no hard
  * signal the total is capped at 70 (so at most medium); the display score is capped at 100.
  *
@@ -143,9 +144,12 @@ class ScamScorer(
                     }
                     continue
                 }
-                val add = if (hits == 0) category.weight.toDouble() else category.weight * profile.repeatHitFactor
-                val room = category.weight * profile.categoryCapFactor - categoryScore
-                val counted = minOf(add, maxOf(room, 0.0))
+                // Hard-signal categories (money, codes, logins) add the full weight for every
+                // phrase, as in the extension (Jon, 10 Dec 2026). Others: half for extra hits, capped.
+                val counted = if (category.hardSignal) category.weight.toDouble() else {
+                    val add = if (hits == 0) category.weight.toDouble() else category.weight * profile.repeatHitFactor
+                    minOf(add, maxOf(category.weight * profile.categoryCapFactor - categoryScore, 0.0))
+                }
                 hits++
                 categoryScore += counted
                 findings.add(KeywordMatch(category.id, k.phrase, Math.round(counted).toInt()))

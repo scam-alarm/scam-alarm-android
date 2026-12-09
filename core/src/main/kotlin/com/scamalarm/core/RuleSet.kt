@@ -17,7 +17,8 @@ data class Thresholds(val medium: Int = 40, val high: Int = 80) {
 /**
  * Extra rules for the phone (spec, Tech tab, mobile profile):
  * - each extra keyword hit in one category adds [repeatHitFactor] x the weight,
- *   and a category never adds more than [categoryCapFactor] x its weight;
+ *   and a category never adds more than [categoryCapFactor] x its weight
+ *   (hard-signal categories are exempt: every hit adds the full weight);
  * - with no hard signal the total is capped at [softCap];
  * - the score shown to people is capped at [displayCap];
  * - [demotedPhrases] are chat-noisy keywords: they add their own weight instead of
