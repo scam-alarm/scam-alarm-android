@@ -1,0 +1,8 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+# content.js holds a Google Web Risk API key: never commit it.
+extension-reference/content.js

@@ -1,0 +1,1021 @@
+{
+  "generatedBy": "tools/node-parity/generate_expected.js",
+  "scorerSource": "tools/node-parity/extension_scorer_v22.js (verbatim copy)",
+  "cases": [
+    {
+      "id": "royal-mail-redelivery",
+      "kind": "scam",
+      "text": "Royal Mail: Your parcel is on hold due to an unpaid redelivery fee of £1.45. Pay delivery fee at royalmail-redeliver.info/pay or the parcel will be returned to sender.",
+      "options": {},
+      "score": 120,
+      "level": "high",
+      "matches": [
+        {
+          "category": "impersonation_scam",
+          "phrase": "parcel will be returned",
+          "weight": 40
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "your parcel is on hold",
+          "weight": 40
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "pay delivery fee",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "evri-missed-delivery",
+      "kind": "scam",
+      "text": "EVRI: We missed you today. Reschedule your delivery and pay the small redelivery fee here: http://evri-uk-help.com/track",
+      "options": {},
+      "score": 80,
+      "level": "high",
+      "matches": [
+        {
+          "category": "impersonation_scam",
+          "phrase": "reschedule your delivery",
+          "weight": 40
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "small redelivery fee",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "hmrc-tax-rebate",
+      "kind": "scam",
+      "text": "HMRC: You are owed a refund of £428.16 for the last tax year. Claim your tax rebate before 23:59 today: gov-uk-refund.co/claim",
+      "options": {},
+      "score": 120,
+      "level": "high",
+      "matches": [
+        {
+          "category": "impersonation_scam",
+          "phrase": "you are owed a refund",
+          "weight": 40
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "tax rebate",
+          "weight": 40
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "hmrc",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "hi-mum-new-number",
+      "kind": "scam",
+      "text": "Hi Mum, it's me, I dropped my phone in the toilet so this is my new number. Can you help me with a bill? I need to pay it today, I'll pay you back tomorrow x",
+      "options": {},
+      "score": 100,
+      "level": "high",
+      "matches": [
+        {
+          "category": "payment_request_tactics",
+          "phrase": "help me with",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "can you help",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "bank-safe-account",
+      "kind": "scam",
+      "text": "Barclays Fraud Team: we have detected a suspicious transaction on your account. To protect your account move your money to a safe account. Do not tell anyone, call us immediately on 0203 555 0199.",
+      "options": {},
+      "score": 195,
+      "level": "high",
+      "matches": [
+        {
+          "category": "fake_emergencies",
+          "phrase": "call us immediately",
+          "weight": 35
+        },
+        {
+          "category": "fake_emergencies",
+          "phrase": "we have detected",
+          "weight": 35
+        },
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "call us immediately",
+          "weight": 45
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "suspicious transaction",
+          "weight": 40
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "protect your account",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "paypal-invoice",
+      "kind": "scam",
+      "text": "PayPal invoice: Your order has been placed for $499.99 Norton Antivirus. If you did not make this purchase, call us to cancel on +1 808 555 0142 within 24 hours.",
+      "options": {},
+      "score": 265,
+      "level": "high",
+      "matches": [
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "if you did not make this purchase",
+          "weight": 45
+        },
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "order has been placed",
+          "weight": 45
+        },
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "call us to cancel",
+          "weight": 45
+        },
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "did not make this",
+          "weight": 45
+        },
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "paypal invoice",
+          "weight": 45
+        },
+        {
+          "category": "account_threat_scam",
+          "phrase": "within 24 hours",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "account-suspended-phish",
+      "kind": "scam",
+      "text": "Your Netflix account has been suspended. Payment declined. Update your payment method within 48 hours or your account will be closed: netflix-billing-help.com",
+      "options": {},
+      "score": 325,
+      "level": "high",
+      "matches": [
+        {
+          "category": "urgency_tactics",
+          "phrase": "your account will be",
+          "weight": 15
+        },
+        {
+          "category": "language_patterns",
+          "phrase": "your netflix account",
+          "weight": 10
+        },
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "update your payment method",
+          "weight": 45
+        },
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "payment declined",
+          "weight": 45
+        },
+        {
+          "category": "account_threat_scam",
+          "phrase": "account has been suspended",
+          "weight": 40
+        },
+        {
+          "category": "account_threat_scam",
+          "phrase": "account will be closed",
+          "weight": 40
+        },
+        {
+          "category": "account_threat_scam",
+          "phrase": "within 48 hours",
+          "weight": 40
+        },
+        {
+          "category": "credential_phishing",
+          "phrase": "update your payment method",
+          "weight": 45
+        },
+        {
+          "category": "credential_phishing",
+          "phrase": "payment declined",
+          "weight": 45
+        }
+      ]
+    },
+    {
+      "id": "credential-sign-in",
+      "kind": "scam",
+      "text": "Microsoft: Unusual sign-in activity. We detected a new sign in to your account from Russia. Verify your identity now to restore your account access: https://login-microsoftonline.support/verify",
+      "options": {},
+      "score": 180,
+      "level": "high",
+      "matches": [
+        {
+          "category": "credential_phishing",
+          "phrase": "restore your account access",
+          "weight": 45
+        },
+        {
+          "category": "credential_phishing",
+          "phrase": "we detected a new sign in",
+          "weight": 45
+        },
+        {
+          "category": "credential_phishing",
+          "phrase": "unusual sign-in activity",
+          "weight": 45
+        },
+        {
+          "category": "credential_phishing",
+          "phrase": "verify your identity",
+          "weight": 45
+        }
+      ]
+    },
+    {
+      "id": "ceo-gift-cards",
+      "kind": "scam",
+      "text": "Are you available? I'm in a meeting and can't talk right now. I need you to buy some gift cards for a client, 5 x Apple gift card £100. Scratch off the back and send me the codes. Keep this between us.",
+      "options": {},
+      "score": 495,
+      "level": "high",
+      "matches": [
+        {
+          "category": "financial_high_risk",
+          "phrase": "gift card",
+          "weight": 45
+        },
+        {
+          "category": "urgency_tactics",
+          "phrase": "right now",
+          "weight": 15
+        },
+        {
+          "category": "relationship_manipulation",
+          "phrase": "keep this between us",
+          "weight": 35
+        },
+        {
+          "category": "gift_card_scam",
+          "phrase": "scratch off the back",
+          "weight": 50
+        },
+        {
+          "category": "gift_card_scam",
+          "phrase": "keep this between us",
+          "weight": 50
+        },
+        {
+          "category": "gift_card_scam",
+          "phrase": "buy some gift cards",
+          "weight": 50
+        },
+        {
+          "category": "gift_card_scam",
+          "phrase": "send me the codes",
+          "weight": 50
+        },
+        {
+          "category": "gift_card_scam",
+          "phrase": "are you available",
+          "weight": 50
+        },
+        {
+          "category": "gift_card_scam",
+          "phrase": "apple gift card",
+          "weight": 50
+        },
+        {
+          "category": "gift_card_scam",
+          "phrase": "gift cards",
+          "weight": 50
+        },
+        {
+          "category": "gift_card_scam",
+          "phrase": "gift card",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "romance-overseas",
+      "kind": "scam",
+      "text": "My dearest, I never felt this way before, you are my soulmate. I am a petroleum engineer working on an oil rig at sea so I cannot video call. I need your help with customs fees to release my gold, I will pay you back as soon as I am home.",
+      "options": {},
+      "score": 275,
+      "level": "high",
+      "matches": [
+        {
+          "category": "relationship_manipulation",
+          "phrase": "never felt this way",
+          "weight": 35
+        },
+        {
+          "category": "relationship_manipulation",
+          "phrase": "soulmate",
+          "weight": 35
+        },
+        {
+          "category": "location_red_flags",
+          "phrase": "cannot video call",
+          "weight": 20
+        },
+        {
+          "category": "location_red_flags",
+          "phrase": "oil rig",
+          "weight": 20
+        },
+        {
+          "category": "location_red_flags",
+          "phrase": "at sea",
+          "weight": 20
+        },
+        {
+          "category": "language_patterns",
+          "phrase": "my dearest",
+          "weight": 10
+        },
+        {
+          "category": "language_patterns",
+          "phrase": "dearest",
+          "weight": 10
+        },
+        {
+          "category": "identity_red_flags",
+          "phrase": "petroleum engineer",
+          "weight": 25
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "need your help",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "customs fees",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "crypto-pig-butchering",
+      "kind": "scam",
+      "text": "Hello, my investment mentor showed me a special trading app with guaranteed profit and daily returns. Invest in crypto with me, you can double your investment in a week. I made a lot of money!",
+      "options": {},
+      "score": 360,
+      "level": "high",
+      "matches": [
+        {
+          "category": "financial_high_risk",
+          "phrase": "crypto",
+          "weight": 45
+        },
+        {
+          "category": "crypto_investment_scam",
+          "phrase": "double your investment",
+          "weight": 45
+        },
+        {
+          "category": "crypto_investment_scam",
+          "phrase": "i made a lot of money",
+          "weight": 45
+        },
+        {
+          "category": "crypto_investment_scam",
+          "phrase": "special trading app",
+          "weight": 45
+        },
+        {
+          "category": "crypto_investment_scam",
+          "phrase": "guaranteed profit",
+          "weight": 45
+        },
+        {
+          "category": "crypto_investment_scam",
+          "phrase": "investment mentor",
+          "weight": 45
+        },
+        {
+          "category": "crypto_investment_scam",
+          "phrase": "invest in crypto",
+          "weight": 45
+        },
+        {
+          "category": "crypto_investment_scam",
+          "phrase": "daily returns",
+          "weight": 45
+        }
+      ]
+    },
+    {
+      "id": "lottery-winner",
+      "kind": "scam",
+      "text": "Congratulations you have been selected as a lucky winner of the international lottery. Claim your prize of $850,000 by sending the processing fees to our shipping agent.",
+      "options": {},
+      "score": 445,
+      "level": "high",
+      "matches": [
+        {
+          "category": "payment_request_tactics",
+          "phrase": "congratulations you have been selected",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "you have been selected",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "international lottery",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "claim your prize",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "processing fees",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "shipping agent",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "lucky winner",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "prize of",
+          "weight": 50
+        },
+        {
+          "category": "scarcity_exclusivity",
+          "phrase": "you have been selected",
+          "weight": 10
+        },
+        {
+          "category": "gambling_spam",
+          "phrase": "lucky winner",
+          "weight": 35
+        }
+      ]
+    },
+    {
+      "id": "next-of-kin-419",
+      "kind": "scam",
+      "text": "I am a solicitor writing about a deceased client who shares your surname. You can stand as his next of kin and receive 40 percent of the estate.",
+      "options": {},
+      "score": 400,
+      "level": "high",
+      "matches": [
+        {
+          "category": "payment_request_tactics",
+          "phrase": "shares your surname",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "as his next of kin",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "i am a solicitor",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "deceased client",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "deceased client",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "next of kin",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "next of kin",
+          "weight": 50
+        },
+        {
+          "category": "payment_request_tactics",
+          "phrase": "40 percent",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "sextortion",
+      "kind": "scam",
+      "text": "I hacked your webcam and recorded you while you were watching adult content. Pay in bitcoin within 48 hours or I will send this video to your contacts. Do not contact police.",
+      "options": {},
+      "score": 435,
+      "level": "high",
+      "matches": [
+        {
+          "category": "financial_high_risk",
+          "phrase": "bitcoin",
+          "weight": 45
+        },
+        {
+          "category": "account_threat_scam",
+          "phrase": "within 48 hours",
+          "weight": 40
+        },
+        {
+          "category": "sextortion_scam",
+          "phrase": "while you were watching",
+          "weight": 50
+        },
+        {
+          "category": "sextortion_scam",
+          "phrase": "i will send this video",
+          "weight": 50
+        },
+        {
+          "category": "sextortion_scam",
+          "phrase": "do not contact police",
+          "weight": 50
+        },
+        {
+          "category": "sextortion_scam",
+          "phrase": "i hacked your webcam",
+          "weight": 50
+        },
+        {
+          "category": "sextortion_scam",
+          "phrase": "pay in bitcoin",
+          "weight": 50
+        },
+        {
+          "category": "sextortion_scam",
+          "phrase": "adult content",
+          "weight": 50
+        },
+        {
+          "category": "sextortion_scam",
+          "phrase": "recorded you",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "fake-job-task",
+      "kind": "scam",
+      "text": "Hi, we found your CV. Remote work opportunity, no experience needed, earn from home £300 a day. Training fee required to start.",
+      "options": {},
+      "score": 200,
+      "level": "high",
+      "matches": [
+        {
+          "category": "fake_job_scam",
+          "phrase": "remote work opportunity",
+          "weight": 40
+        },
+        {
+          "category": "fake_job_scam",
+          "phrase": "training fee required",
+          "weight": 40
+        },
+        {
+          "category": "fake_job_scam",
+          "phrase": "no experience needed",
+          "weight": 40
+        },
+        {
+          "category": "fake_job_scam",
+          "phrase": "we found your cv",
+          "weight": 40
+        },
+        {
+          "category": "fake_job_scam",
+          "phrase": "earn from home",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "tech-support-virus",
+      "kind": "scam",
+      "text": "WINDOWS DEFENDER ALERT: Your computer is infected, viruses detected. Do not turn off your computer. Call our toll-free number immediately to allow remote access.",
+      "options": {},
+      "score": 330,
+      "level": "high",
+      "matches": [
+        {
+          "category": "fake_emergencies",
+          "phrase": "do not turn off your computer",
+          "weight": 35
+        },
+        {
+          "category": "fake_emergencies",
+          "phrase": "your computer is infected",
+          "weight": 35
+        },
+        {
+          "category": "fake_emergencies",
+          "phrase": "computer is infected",
+          "weight": 35
+        },
+        {
+          "category": "fake_emergencies",
+          "phrase": "allow remote access",
+          "weight": 35
+        },
+        {
+          "category": "fake_emergencies",
+          "phrase": "viruses detected",
+          "weight": 35
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "do not turn off your computer",
+          "weight": 40
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "call our toll-free number",
+          "weight": 40
+        },
+        {
+          "category": "impersonation_scam",
+          "phrase": "windows defender alert",
+          "weight": 40
+        },
+        {
+          "category": "fake_software",
+          "phrase": "viruses detected",
+          "weight": 35
+        }
+      ]
+    },
+    {
+      "id": "casino-free-spins",
+      "kind": "scam",
+      "text": "Welcome bonus: 150 free spins and a 300% match on your first deposit! Claim your bonus now at the online casino.",
+      "options": {},
+      "score": 245,
+      "level": "high",
+      "matches": [
+        {
+          "category": "gambling_spam",
+          "phrase": "claim your bonus now",
+          "weight": 35
+        },
+        {
+          "category": "gambling_spam",
+          "phrase": "claim your bonus",
+          "weight": 35
+        },
+        {
+          "category": "gambling_spam",
+          "phrase": "150 free spins",
+          "weight": 35
+        },
+        {
+          "category": "gambling_spam",
+          "phrase": "free spins and",
+          "weight": 35
+        },
+        {
+          "category": "gambling_spam",
+          "phrase": "welcome bonus",
+          "weight": 35
+        },
+        {
+          "category": "gambling_spam",
+          "phrase": "online casino",
+          "weight": 35
+        },
+        {
+          "category": "gambling_spam",
+          "phrase": "free spins",
+          "weight": 35
+        }
+      ]
+    },
+    {
+      "id": "ip-address-link",
+      "kind": "scam",
+      "text": "Your mailbox is full. Click http://185.23.44.10/upgrade to increase storage.",
+      "options": {},
+      "score": 75,
+      "level": "medium",
+      "matches": [
+        {
+          "category": "credential_phishing",
+          "phrase": "mailbox is full",
+          "weight": 45
+        },
+        {
+          "heuristic": "link_ip_found",
+          "weight": 30
+        }
+      ]
+    },
+    {
+      "id": "spanish-accents",
+      "kind": "scam",
+      "text": "Tu cuenta ha sido bloqueada. Actualiza tu información de pago dentro de 48 horas: http://apple-id-soporte.com",
+      "options": {},
+      "score": 85,
+      "level": "high",
+      "matches": [
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "tu cuenta ha sido bloqueada",
+          "weight": 45
+        },
+        {
+          "category": "account_threat_scam",
+          "phrase": "dentro de 48 horas",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "spanish-no-accents",
+      "kind": "scam",
+      "text": "Tu cuenta ha sido bloqueada. Actualiza tu informacion de pago dentro de 48 horas: http://apple-id-soporte.com",
+      "options": {},
+      "score": 130,
+      "level": "high",
+      "matches": [
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "actualiza tu informacion de pago",
+          "weight": 45
+        },
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "tu cuenta ha sido bloqueada",
+          "weight": 45
+        },
+        {
+          "category": "account_threat_scam",
+          "phrase": "dentro de 48 horas",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "html-and-nbsp",
+      "kind": "scam",
+      "text": "<b>Final&nbsp;notice</b>: your account will be suspended. <a href=\"x\">Confirm your details</a>",
+      "options": {},
+      "score": 95,
+      "level": "high",
+      "matches": [
+        {
+          "category": "urgency_tactics",
+          "phrase": "your account will be",
+          "weight": 15
+        },
+        {
+          "category": "account_threat_scam",
+          "phrase": "account will be suspended",
+          "weight": 40
+        },
+        {
+          "category": "account_threat_scam",
+          "phrase": "confirm your details",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "apostrophe-quirk",
+      "kind": "scam",
+      "text": "Don't tell anyone about us, they won't understand. If you really loved me you'd send the money.",
+      "options": {},
+      "score": 35,
+      "level": "low",
+      "matches": [
+        {
+          "category": "relationship_manipulation",
+          "phrase": "if you really loved me",
+          "weight": 35
+        }
+      ]
+    },
+    {
+      "id": "heuristic-link-mismatch",
+      "kind": "scam",
+      "text": "Please confirm your billing details at secure-paypa1.com/login today.",
+      "options": {
+        "senderDomain": "paypal.com"
+      },
+      "score": 60,
+      "level": "medium",
+      "matches": [
+        {
+          "category": "fake_invoice_scam",
+          "phrase": "confirm your billing details",
+          "weight": 45
+        },
+        {
+          "heuristic": "link_domain_mismatch",
+          "weight": 15
+        }
+      ]
+    },
+    {
+      "id": "heuristic-display-mismatch",
+      "kind": "scam",
+      "text": "Your Amazon order cannot be shipped.",
+      "options": {
+        "senderDomain": "mail-delivery.ru",
+        "displayName": "Amazon Customer Service"
+      },
+      "score": 25,
+      "level": "low",
+      "matches": [
+        {
+          "heuristic": "display_vs_email_mismatch",
+          "weight": 25
+        }
+      ]
+    },
+    {
+      "id": "heuristic-display-match",
+      "kind": "harmless",
+      "text": "Your Amazon order has shipped. Track it at amazon.co.uk/orders",
+      "options": {
+        "senderDomain": "amazon.co.uk",
+        "displayName": "Amazon.co.uk"
+      },
+      "score": 0,
+      "level": "low",
+      "matches": []
+    },
+    {
+      "id": "heuristic-same-domain-link",
+      "kind": "harmless",
+      "text": "Your statement is ready at www.monzo.com/statements",
+      "options": {
+        "senderDomain": "monzo.com",
+        "displayName": "Monzo"
+      },
+      "score": 0,
+      "level": "low",
+      "matches": []
+    },
+    {
+      "id": "family-dinner",
+      "kind": "harmless",
+      "text": "Hi Grandma, are we still on for Sunday lunch? I'll bring the crumble. Love you x",
+      "options": {},
+      "score": 0,
+      "level": "low",
+      "matches": []
+    },
+    {
+      "id": "gp-appointment",
+      "kind": "harmless",
+      "text": "Your appointment with Dr Patel at Riverside Surgery is confirmed for Tue 14 Jan at 10:20. Reply CANCEL to cancel.",
+      "options": {},
+      "score": 0,
+      "level": "low",
+      "matches": []
+    },
+    {
+      "id": "real-delivery",
+      "kind": "harmless",
+      "text": "Your Tesco order will arrive tomorrow between 8am and 9am. Driver: Sam.",
+      "options": {},
+      "score": 0,
+      "level": "low",
+      "matches": []
+    },
+    {
+      "id": "school-chat",
+      "kind": "harmless",
+      "text": "Did you finish the maths homework? Mr Jones said the test is on Friday lol",
+      "options": {},
+      "score": 0,
+      "level": "low",
+      "matches": []
+    },
+    {
+      "id": "wedding-chat",
+      "kind": "harmless",
+      "text": "Can't wait for the wedding next month! What are you wearing?",
+      "options": {},
+      "score": 35,
+      "level": "low",
+      "matches": [
+        {
+          "category": "relationship_manipulation",
+          "phrase": "wedding",
+          "weight": 35
+        }
+      ]
+    },
+    {
+      "id": "help-moving",
+      "kind": "harmless",
+      "text": "Can you help me move the sofa on Saturday? I'll buy pizza",
+      "options": {},
+      "score": 50,
+      "level": "medium",
+      "matches": [
+        {
+          "category": "payment_request_tactics",
+          "phrase": "can you help",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "otp-code",
+      "kind": "harmless",
+      "text": "Your WhatsApp code is 482-913. Don't share this code with anyone.",
+      "options": {},
+      "score": 0,
+      "level": "low",
+      "matches": []
+    },
+    {
+      "id": "nhs-reminder",
+      "kind": "harmless",
+      "text": "NHS: Your flu vaccine is due. Book at your GP surgery.",
+      "options": {},
+      "score": 40,
+      "level": "medium",
+      "matches": [
+        {
+          "category": "impersonation_scam",
+          "phrase": "nhs",
+          "weight": 40
+        }
+      ]
+    },
+    {
+      "id": "football-general",
+      "kind": "harmless",
+      "text": "The captain played well but the general feeling is we need a major change in midfield",
+      "options": {},
+      "score": 75,
+      "level": "medium",
+      "matches": [
+        {
+          "category": "identity_red_flags",
+          "phrase": "general",
+          "weight": 25
+        },
+        {
+          "category": "identity_red_flags",
+          "phrase": "captain",
+          "weight": 25
+        },
+        {
+          "category": "identity_red_flags",
+          "phrase": "major",
+          "weight": 25
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "kind": "harmless",
+      "text": "",
+      "options": {},
+      "score": 0,
+      "level": "low",
+      "matches": []
+    }
+  ]
+}

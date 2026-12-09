@@ -1,0 +1,102 @@
+{
+  "generatedBy": "tools/node-parity/generate_expected.js",
+  "node": "v22.23.5",
+  "cases": [
+    {
+      "url": "http://secure-paypa1.com/login",
+      "host": "secure-paypa1.com"
+    },
+    {
+      "url": "https://www.monzo.com/statements",
+      "host": "www.monzo.com"
+    },
+    {
+      "url": "http://WWW.Example.COM/a",
+      "host": "www.example.com"
+    },
+    {
+      "url": "http://user@evil.com/path",
+      "host": "evil.com"
+    },
+    {
+      "url": "http://paypal.com@evil.com/",
+      "host": "evil.com"
+    },
+    {
+      "url": "http://example.com:8080/x",
+      "host": "example.com"
+    },
+    {
+      "url": "http://example.com:/x",
+      "host": "example.com"
+    },
+    {
+      "url": "http://example.com:99999/x",
+      "host": null
+    },
+    {
+      "url": "http://example.com:abc/x",
+      "host": null
+    },
+    {
+      "url": "http://185.23.44.10/upgrade",
+      "host": "185.23.44.10"
+    },
+    {
+      "url": "http://1.2.3/x",
+      "host": "1.2.0.3"
+    },
+    {
+      "url": "http://0x7f.1/x",
+      "host": "127.0.0.1"
+    },
+    {
+      "url": "http://010.0.0.1/",
+      "host": "8.0.0.1"
+    },
+    {
+      "url": "http://1.2.3.4.5/",
+      "host": null
+    },
+    {
+      "url": "http://256.1.1.1/",
+      "host": null
+    },
+    {
+      "url": "http://a.b.c.d.e.f.g.com/",
+      "host": "a.b.c.d.e.f.g.com"
+    },
+    {
+      "url": "http://my_site.co.uk/",
+      "host": "my_site.co.uk"
+    },
+    {
+      "url": "http://example.com./",
+      "host": "example.com."
+    },
+    {
+      "url": "http://ex%41mple.com/",
+      "host": "example.com"
+    },
+    {
+      "url": "http://httpbin.org/",
+      "host": "httpbin.org"
+    },
+    {
+      "url": "httpbin.org",
+      "host": null
+    },
+    {
+      "url": "http:///x",
+      "host": "x"
+    },
+    {
+      "url": "http://foo.123/",
+      "host": null
+    },
+    {
+      "url": "http://foo.0x1f/",
+      "host": null
+    }
+  ]
+}
