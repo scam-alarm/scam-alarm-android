@@ -33,6 +33,12 @@
   byte for byte (11 cases + cross-signing). 13 Deno tests with an in-memory store. Daily cron: `0002_daily_publish.sql`.
   Jon decided: TS copy + parity test; daily automatic blocklist publish; rollback = old rules, new version, live blocklist.
 
+- **Admin preview** (not built yet): https://claude.ai/artifact/S5NoAZQcjyVZ3R1xPaedwQ — screens: Proposals, Review a
+  proposal, Rules (Jon asked for a keyword management screen: browse categories, add/remove keywords, weights,
+  money signal, chat words; edits form a draft proposal checked on the test set), Blocklist, Versions/rollback.
+  Jon decided: email link + passkey sign-in; one-step "Approve and publish"; small Next.js app on Vercel.
+  Waiting for Jon's approval of the preview's look.
+
 ## Decided by Jon (do not reopen)
 - test_content.js not ported (string checks only); scoring tests instead.
 - Required categories: the 16 in test_content.js (incl. fake_software, gambling_spam).
