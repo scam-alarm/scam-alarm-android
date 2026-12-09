@@ -131,6 +131,12 @@ class LooseMatchingTest {
             assertEquals(10, s.score("help me move").score)
         }
 
+        @Test fun `a turned-down phrase matched exactly also blocks a loose match on the same words`() {
+            val s = scorer(cat("gift", 50, "gift cards", "gift card", hard = true),
+                profile = MobileProfile(demotedPhrases = mapOf("gift card" to 15)))
+            assertEquals(15, s.score("a little gift card in your card").score)
+        }
+
         @Test fun `loose matching can be switched off in the rules file`() {
             val s = scorer(cat("codes", 40, "send the codes", hard = true), profile = MobileProfile(looseMatching = false))
             assertEquals(0, s.score("the codes, send them").score)

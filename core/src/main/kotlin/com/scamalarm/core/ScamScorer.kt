@@ -84,7 +84,11 @@ class ScamScorer(
         val regex: Regex,
         val demotedWeight: Int?,
         val loose: LooseMatcher.Pattern?,
-    )
+    ) {
+        // Turned-down chat words match exactly only: they are already noisy. Their pattern
+        // is still kept, so an exact hit blocks a loose hit on the same words.
+        val looseAllowed: Boolean get() = demotedWeight == null
+    }
     private class CompiledCategory(val id: String, val weight: Int, val hardSignal: Boolean, val patterns: List<CompiledKeyword>)
 
     val thresholds: Thresholds = rules.thresholds
@@ -101,9 +105,7 @@ class ScamScorer(
         // content.js sorts longest first (stable sort), which only affects the order of findings.
         val patterns = keywords.sortedByDescending { it.length }.map {
             val demoted = if (mode == ScoringMode.MOBILE) profile.demotedPhrases[it.lowercase(Locale.ROOT)] else null
-            // Turned-down chat words match exactly only: they are already noisy.
-            CompiledKeyword(it, it.lowercase(Locale.ROOT), keywordPattern(it), demoted,
-                if (demoted == null) looseMatcher?.pattern(it) else null)
+            CompiledKeyword(it, it.lowercase(Locale.ROOT), keywordPattern(it), demoted, looseMatcher?.pattern(it))
         }
         CompiledCategory(category.id, category.weight, category.hardSignal, patterns)
     }
@@ -156,7 +158,7 @@ class ScamScorer(
             val exactHits = category.patterns.filter { matches(normalised, it) }
             val seen = exactHits.mapNotNullTo(HashSet()) { it.loose?.signature }
             val looseHits = if (looseText == null) emptyList() else category.patterns.filter { k ->
-                k !in exactHits && k.loose != null && k.loose.signature !in seen &&
+                k !in exactHits && k.looseAllowed && k.loose != null && k.loose.signature !in seen &&
                     looseMatcher!!.matches(k.loose, looseText) && seen.add(k.loose.signature)
             }
             for (k in exactHits + looseHits) {
