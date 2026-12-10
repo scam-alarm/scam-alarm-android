@@ -27,11 +27,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -47,6 +45,7 @@ import com.scamalarm.app.ui.theme.SaColors
 import com.scamalarm.app.ui.theme.SaShapes
 import com.scamalarm.app.ui.theme.SaText
 import com.scamalarm.app.ui.theme.SaType
+import com.scamalarm.app.ui.theme.UNDERLINE_TAG
 import com.scamalarm.core.Reason
 import com.scamalarm.core.ReasonKind
 
@@ -73,13 +72,13 @@ private fun ReasonKind.icon(): ImageVector = when (this) {
     ReasonKind.Pressure, ReasonKind.Other -> SaIcons.WarningSmall
 }
 
-/** The message with its web link domains underlined (shown as text; nothing here can be tapped). */
+/** The message with its web link domains underlined in red (shown as text; nothing here can be tapped). */
 fun underlineDomains(text: String, domains: List<String>): AnnotatedString = buildAnnotatedString {
     append(text)
     for (d in domains.filter { it.isNotBlank() }) {
         var at = text.indexOf(d, ignoreCase = true)
         while (at >= 0) {
-            addStyle(SpanStyle(textDecoration = TextDecoration.Underline), at, at + d.length)
+            addStringAnnotation(UNDERLINE_TAG, d, at, at + d.length)
             at = text.indexOf(d, at + d.length, ignoreCase = true)
         }
     }
@@ -116,7 +115,7 @@ fun WhyScreen(data: WhyData, trusted: Boolean, onDone: () -> Unit, onTrust: () -
                             val label = if (data.app == SourceApp.Other) data.appLabel.uppercase() else "${data.app.label} MESSAGE"
                             SaText("$label · ${data.sender}", Modifier.weight(1f), style = SaType.Label.copy(lineHeight = TextUnit.Unspecified))
                         }
-                        SaText(underlineDomains(data.preview, data.linkDomains), style = SaType.Body.copy(lineHeight = 20.3.sp))
+                        SaText(underlineDomains(data.preview, data.linkDomains), style = SaType.Body.copy(lineHeight = 20.3.sp), underlineColor = SaColors.Red)
                         if (data.maybeCutOff) {
                             SaText("This may be only the start of the message.", style = SaType.Small)
                         }

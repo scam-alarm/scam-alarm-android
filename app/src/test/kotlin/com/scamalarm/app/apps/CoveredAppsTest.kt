@@ -55,6 +55,6 @@ class CoveredAppsTest {
 
     @Test fun web_link_domains_are_underlined_wherever_they_appear() {
         val text = underlineDomains("Pay at royalmail-redelivery.top or ROYALMAIL-REDELIVERY.TOP/pay", listOf("royalmail-redelivery.top"))
-        assertEquals(listOf(7 to 31, 35 to 59), text.spanStyles.map { it.start to it.end })
+        assertEquals(listOf(7 to 31, 35 to 59), text.getStringAnnotations(com.scamalarm.app.ui.theme.UNDERLINE_TAG, 0, text.length).map { it.start to it.end })
     }
 }
