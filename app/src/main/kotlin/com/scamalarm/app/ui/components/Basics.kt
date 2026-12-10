@@ -37,6 +37,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.scamalarm.app.R
 import com.scamalarm.app.ui.theme.SaColors
 import com.scamalarm.app.ui.theme.SaShapes
@@ -103,6 +104,7 @@ fun PillButton(
     kind: ButtonKind = ButtonKind.Dark,
     tall: Boolean = false,
     trailing: ImageVector? = null,
+    small: Boolean = false,
 ) {
     val (bg, fg) = when (kind) {
         ButtonKind.Dark -> SaColors.Text to SaColors.Card
@@ -112,13 +114,18 @@ fun PillButton(
         ButtonKind.OnColour -> Color.White.copy(alpha = 0.18f) to SaColors.Card
     }
     Row(
-        modifier.heightIn(min = if (tall) SaSpace.ButtonTall else SaSpace.Button).clip(RoundedCornerShape(SaShapes.Pill)).background(bg)
+        modifier.heightIn(min = if (tall) SaSpace.ButtonTall else if (small) 40.dp else SaSpace.Button).clip(RoundedCornerShape(SaShapes.Pill)).background(bg)
             .clickable(enabled = kind != ButtonKind.Disabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 22.dp, vertical = 8.dp),
+            .padding(horizontal = if (small) 16.dp else 22.dp, vertical = if (small) 6.dp else 8.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SaText(text, style = if (tall) SaType.ButtonBig else SaType.Button, color = fg, textAlign = TextAlign.Center)
+        val style = when {
+            tall -> SaType.ButtonBig
+            small -> SaType.Button.copy(fontSize = 14.sp, lineHeight = 18.sp)
+            else -> SaType.Button
+        }
+        SaText(text, style = style, color = fg, textAlign = TextAlign.Center)
         if (trailing != null) {
             Spacer(Modifier.width(6.dp))
             Icon(trailing, null, Modifier.size(18.dp), tint = fg)
@@ -176,3 +183,13 @@ fun LinkCard(icon: ImageVector, title: String, subtitle: String, onClick: () -> 
 /** Selected-outline helper for radio cards. */
 fun Modifier.selectedOutline(selected: Boolean): Modifier =
     border(2.dp, if (selected) SaColors.Text else Color.Transparent, RoundedCornerShape(SaShapes.Card))
+
+/** The round radio mark on choice cards: filled with a white dot when chosen. */
+@Composable
+fun RadioDot(selected: Boolean) {
+    Box(
+        Modifier.size(26.dp).clip(RoundedCornerShape(SaShapes.Pill))
+            .then(if (selected) Modifier.background(SaColors.Text) else Modifier.border(2.dp, SaColors.Chevron, RoundedCornerShape(SaShapes.Pill))),
+        contentAlignment = Alignment.Center,
+    ) { if (selected) Box(Modifier.size(10.dp).clip(RoundedCornerShape(SaShapes.Pill)).background(Color.White)) }
+}

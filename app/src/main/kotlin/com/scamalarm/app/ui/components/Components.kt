@@ -231,7 +231,7 @@ fun HeadsUpWarning(time: String, title: String, body: String, onWhy: () -> Unit,
 fun TaskCard(icon: ImageVector, title: String, hint: String?, done: Boolean, current: Boolean, onOpen: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(SaShapes.Card)).background(SaColors.Card)
-            .then(if (current && !done) Modifier.border(2.dp, SaColors.Text, RoundedCornerShape(SaShapes.Card)) else Modifier)
+            .then(if (current && !done) Modifier.border(2.dp, SaColors.Text, RoundedCornerShape(SaShapes.Card)).padding(2.dp) else Modifier)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -242,7 +242,7 @@ fun TaskCard(icon: ImageVector, title: String, hint: String?, done: Boolean, cur
             if (!done && hint != null) SaText(hint, style = SaType.Small.copy(fontWeight = SaType.Label.fontWeight))
         }
         if (done) Pill("DONE", SaColors.GreenTile, SaColors.Green)
-        else PillButton("Open", onOpen, Modifier.heightIn(min = 40.dp))
+        else PillButton("Open", onOpen, small = true)
     }
 }
 
@@ -251,15 +251,11 @@ fun TaskCard(icon: ImageVector, title: String, hint: String?, done: Boolean, cur
 fun PlanRow(name: String, detail: String, price: String, selected: Boolean, onSelect: () -> Unit, badge: String? = null) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(SaShapes.Card)).background(SaColors.Card).selectedOutline(selected)
-            .selectable(selected, role = Role.RadioButton, onClick = onSelect).padding(horizontal = 16.dp, vertical = 14.dp),
+            .selectable(selected, role = Role.RadioButton, onClick = onSelect).padding(horizontal = 18.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            Modifier.size(26.dp).clip(RoundedCornerShape(SaShapes.Pill))
-                .then(if (selected) Modifier.background(SaColors.Text) else Modifier.border(2.dp, SaColors.Chevron, RoundedCornerShape(SaShapes.Pill))),
-            contentAlignment = Alignment.Center,
-        ) { if (selected) Box(Modifier.size(10.dp).clip(RoundedCornerShape(SaShapes.Pill)).background(Color.White)) }
+        RadioDot(selected)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SaText(name, style = SaType.CardTitle.copy(fontSize = SaType.Button.fontSize.times(1.0625f)))

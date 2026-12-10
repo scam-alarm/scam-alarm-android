@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import com.scamalarm.app.data.RoomPipelineStore
 import com.scamalarm.app.data.ScamAlarmDatabase
 import com.scamalarm.app.rules.Rules
+import com.scamalarm.app.settings.AppSettings
 import com.scamalarm.core.MessagePipeline
 import com.scamalarm.core.ReportWeek
 import java.time.Instant
@@ -13,6 +14,7 @@ import java.time.ZoneId
 /** The app's long-lived objects, made once. */
 class AppGraph private constructor(context: Context) {
     val db: ScamAlarmDatabase = ScamAlarmDatabase.open(context)
+    val settings = AppSettings(context)
     private val pm: PackageManager = context.packageManager
     val store = RoomPipelineStore(db) { pkg -> appLabel(pm, pkg) }
     val pipeline = MessagePipeline(

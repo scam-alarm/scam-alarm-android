@@ -2,6 +2,7 @@ package com.scamalarm.app.ui.theme
 
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -24,6 +25,8 @@ object SaType {
         color = SaColors.Text,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both),
+        // Break lines where a browser would (fill each line), so wrapping matches the canvas.
+        lineBreak = LineBreak.Simple,
     )
 
     /** Screen titles ("All quiet so far."). 28-30px, tight. */

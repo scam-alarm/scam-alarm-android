@@ -1,4 +1,4 @@
-# Handoff: where we are (10 Dec 2026, updated after step 4)
+# Handoff: where we are (10 Dec 2026, updated after step 5)
 
 ## Done
 - **Step 1 (scoring core)**: approved state, 116/116 tests passing (`gradle :core:test`).
@@ -42,7 +42,7 @@
     Gradle reads Google's copy of Maven Central first (Jon, 10 Dec): Central blocks big Robolectric jars per address.
     CI job `android-app` runs the app tests and keeps the pictures (Jon, 10 Dec).
   - Step 3 merged into main (10 Dec).
-  - Step 4 (10 Dec, branch step-4-notification-pipeline, waiting for Jon's OK): notification pipeline.
+  - Step 4 merged into main (10 Dec): notification pipeline.
     Core: `NotificationParser` (skips own app, ongoing, group summaries, own replies; big text first; inbox lines;
     MessagingStyle; marks hidden previews like "2 new messages" and cut-off text), `MessageFingerprint`,
     `ReportWeek` (weeks start Sunday 18:00 local), `MessagePipeline` (repeat -> hidden count -> checked count ->
@@ -54,6 +54,19 @@
     No backup and no device transfer (data_extraction_rules.xml). Trusted domains are stored but not used by
     the scorer yet (that is a scoring change, needs tests). Warnings and hiding the original notification: step 6.
     Robolectric tests use a plain Application (app/src/test/resources/robolectric.properties).
+  - Step 5 (10 Dec, branch step-5-onboarding, waiting for Jon's OK): onboarding.
+    Screens (`onboarding/OnboardingScreens.kt`, canvas Onboard*): Who, Teen consent (teenagers only), Privacy,
+    Turn on 3 things, Web link checker, Guardian, Premium, All set. `OnboardingFlow` = page order, Back, STEP x OF 5.
+    `AppSettings` (DataStore "settings"): onboardingDone, personType, protectedName, teenConsentAt, guardian
+    name + email, safeLinkBrowser. Shell shows onboarding until Done on All set.
+    Step 3 checks are read again on every return to the app: notification access (detail page on Android 11+),
+    POST_NOTIFICATIONS / app notifications, display over other apps. "SWITCH GREYED OUT?" help under the
+    first task on Android 13+ (Jon, 10 Dec). Teen's phone is not checked until the teen agrees
+    (`Settings.protectionAllowed`, checked by the listener); "I don't agree" goes back to step 1.
+    Web link checker included now (Jon, 10 Dec): `WebLinkActivity` takes http/https VIEW (browser role via
+    RoleManager on Android 10+). Until step 10 every web link goes straight to the chosen browser, unchecked.
+    Jon (10 Dec): build later screens now, wire later: guardian email is sent in step 7, Get Premium buys in step 9.
+    Copy: "a family member" instead of "your guardian" on Teen and Privacy (Jon, 10 Dec).
   - Known limits: hard-signal switch only on new categories; no Test set screen (testset.json via git); real sign-in untested until Jon's Supabase project exists.
     `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 
@@ -103,7 +116,7 @@
 2. Get Jon's answers on the open questions above (multiple-choice question tool).
 3. Jon sets up the publisher (keygen, secrets, deploy, daily job: docs/rules-backend.md) and sends the PUBLIC key.
 4. Jon's project address goes in `RulesConfig.BASE_URL`, his public key in `RulesPublicKey.BASE64`.
-5. After Jon approves step 4: step 5 (onboarding) of the build handoff.
+5. After Jon approves step 5: step 6 (warnings) of the build handoff.
 
 ## How Jon works
 - Always ask questions with the multiple-choice question tool.

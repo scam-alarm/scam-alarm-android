@@ -33,7 +33,10 @@ class ScamListenerService : NotificationListenerService() {
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val raw = NotificationReader.read(sbn, packageName)
         worker.execute {
-            AppGraph.from(applicationContext).pipeline.handle(raw, System.currentTimeMillis())
+            val graph = AppGraph.from(applicationContext)
+            // A teen's phone is checked only after the teen agrees (onboarding 1b).
+            if (!graph.settings.now().protectionAllowed) return@execute
+            graph.pipeline.handle(raw, System.currentTimeMillis())
         }
     }
 

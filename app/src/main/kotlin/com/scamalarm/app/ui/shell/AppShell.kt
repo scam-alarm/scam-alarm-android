@@ -1,6 +1,12 @@
 package com.scamalarm.app.ui.shell
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import com.scamalarm.app.onboarding.Onboarding
+import com.scamalarm.app.ui.theme.SaColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -31,11 +37,23 @@ fun AppShell() {
     val found by remember(weekStart) { read.foundSince(weekStart) }.collectAsState(0)
     val alerts by remember { read.alerts() }.collectAsState(emptyList())
 
+    // Null until the saved settings are read (a moment at start-up).
+    val settings by remember { graph.settings.flow }.collectAsState(null)
+
     var route by rememberSaveable { mutableStateOf(Route.Home) }
     ScamAlarmTheme {
+        val s = settings
+        if (s == null) {
+            Box(Modifier.fillMaxSize().background(SaColors.Background))
+            return@ScamAlarmTheme
+        }
+        if (!s.onboardingDone) {
+            Onboarding(graph.settings, s)
+            return@ScamAlarmTheme
+        }
         BackHandler(enabled = route != Route.Home) { route = Route.Home }
         when (route) {
-            Route.Home -> HomeScreen(checked, found, guardianName = null, onSettings = { route = Route.Settings }, onHistory = { route = Route.History }, onTestWarning = { route = Route.TestWarning })
+            Route.Home -> HomeScreen(checked, found, guardianName = s.guardianName, onSettings = { route = Route.Settings }, onHistory = { route = Route.History }, onTestWarning = { route = Route.TestWarning })
             Route.History -> HistoryScreen(HistoryData.items(alerts, now, weekStart, lastWeekStart, zone), onBack = { route = Route.Home }, onOpen = {})
             Route.Settings -> SettingsPlaceholder(onBack = { route = Route.Home })
             Route.TestWarning -> HighWarningOverlay(onOk = { route = Route.Home }, onWhy = { route = Route.Home }) { BlankAppBehind() }
