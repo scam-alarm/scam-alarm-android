@@ -40,7 +40,7 @@
     (WorkManager, every 6 h, network only) when `RulesConfig.BASE_URL` and `RulesPublicKey.BASE64` are set (both null now).
     `HttpsRulesSource`: HTTPS only, no redirects, size-limited. INTERNET permission added (rules only).
     Gradle reads Google's copy of Maven Central first (Jon, 10 Dec): Central blocks big Robolectric jars per address.
-    CI does not build `:app` yet (needs the Android SDK).
+    CI job `android-app` runs the app tests and keeps the pictures (Jon, 10 Dec).
   - Known limits: hard-signal switch only on new categories; no Test set screen (testset.json via git); real sign-in untested until Jon's Supabase project exists.
     `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 
