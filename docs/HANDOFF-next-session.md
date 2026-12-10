@@ -1,4 +1,4 @@
-# Handoff: where we are (10 Dec 2026, updated after step 2 local parts)
+# Handoff: where we are (10 Dec 2026, updated after step 3)
 
 ## Done
 - **Step 1 (scoring core)**: approved state, 116/116 tests passing (`gradle :core:test`).
@@ -29,6 +29,18 @@
   - Admin site built (branch admin-site): `admin/` Next.js, practice mode without Supabase settings, sign-in = email link + passkey every time (`0003_admin_passkey.sql`: is_admin() needs aal2). Test-set results from a TypeScript copy of the phone scoring (`_shared/scorer.ts`, `evaluate.ts`), parity-checked against Kotlin in CI. Setup steps for Jon: `docs/admin-site.md`.
   - Admin site merged into main (10 Dec). Jon kept the 3 differences from the preview as built.
   - Rules download (10 Dec, branch rules-download): `RuleUpdater` in core; every 6 hours; no public key = no downloads (`RulesPublicKey.BASE64` is null until Jon sends his). Android wiring (WorkManager periodic 6h with network constraint, HTTPS RulesSource with size limit, FileRulesStorage in filesDir, swap the scorer's rules on Updated) is done with step 3, as the Android SDK can't be downloaded in this container.
+  - Step 3 (10 Dec, branch step-3-design-system, waiting for Jon's OK): design system in `app/src/main/kotlin/com/scamalarm/app/ui/`
+    (theme: SaColors/SaType/SaText, always light, text grows with the phone up to 1.3x; components: Basics.kt, Components.kt,
+    SaIcons.kt; Space Mono + logo bundled). App shell (`ui/shell/`): Home (first day), History, Settings placeholder,
+    test warning; Back returns Home. `SaText` gives text the browser's line box so spacing matches the canvas
+    (Compose otherwise keeps the first line at Space Mono's full 1.481em height).
+    Picture tests: Roborazzi 1.50.0 + Robolectric (`app/src/test/.../PictureTest.kt`, pictures in app/build/pictures).
+    Roborazzi 1.81 needs Kotlin 2.3 metadata, so 1.50.0 is used until Kotlin is upgraded.
+    Rules download wiring: `ScamAlarmApp` -> `Rules.init` (saved download or built-in) and `RulesCheckWorker`
+    (WorkManager, every 6 h, network only) when `RulesConfig.BASE_URL` and `RulesPublicKey.BASE64` are set (both null now).
+    `HttpsRulesSource`: HTTPS only, no redirects, size-limited. INTERNET permission added (rules only).
+    Gradle reads Google's copy of Maven Central first (Jon, 10 Dec): Central blocks big Robolectric jars per address.
+    CI does not build `:app` yet (needs the Android SDK).
   - Known limits: hard-signal switch only on new categories; no Test set screen (testset.json via git); real sign-in untested until Jon's Supabase project exists.
     `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 
@@ -77,7 +89,8 @@
    Claude does not connect to that project.
 2. Get Jon's answers on the open questions above (multiple-choice question tool).
 3. Jon sets up the publisher (keygen, secrets, deploy, daily job: docs/rules-backend.md) and sends the PUBLIC key.
-4. Then: review screen at admin.scam-alarm.com (preview first), app download step (reads manifest.json).
+4. Jon's project address goes in `RulesConfig.BASE_URL`, his public key in `RulesPublicKey.BASE64`.
+5. After Jon approves step 3: step 4 of the build handoff.
 
 ## How Jon works
 - Always ask questions with the multiple-choice question tool.

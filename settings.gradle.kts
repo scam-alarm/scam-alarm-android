@@ -10,6 +10,9 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        // Google's official copy of Maven Central first (Jon, 10 Dec 2026): Central limits
+        // downloads of the large Robolectric jars per address.
+        maven("https://maven-central.storage-download.googleapis.com/maven2")
         mavenCentral()
     }
 }
