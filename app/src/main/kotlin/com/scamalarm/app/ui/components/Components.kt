@@ -91,6 +91,20 @@ enum class SourceApp(val label: String, val tile: Color, val icon: ImageVector) 
     Gmail("GMAIL", SaColors.Gmail, SaIcons.Mail),
     Messenger("MESSENGER", SaColors.Messenger, SaIcons.Chat),
     Telegram("TELEGRAM", SaColors.Telegram, SaIcons.Send),
+    /** Any other app: grey tile; rows show the app's own name. */
+    Other("APP", SaColors.Muted2, SaIcons.Chat);
+
+    companion object {
+        fun of(packageName: String): SourceApp = when {
+            packageName == "com.whatsapp" || packageName == "com.whatsapp.w4b" -> WhatsApp
+            packageName == "com.google.android.gm" -> Gmail
+            packageName == "com.facebook.orca" -> Messenger
+            packageName.startsWith("org.telegram") -> Telegram
+            packageName == "com.google.android.apps.messaging" || packageName == "com.samsung.android.messaging" ||
+                packageName == "com.android.mms" || packageName == "com.android.messaging" -> Sms
+            else -> Other
+        }
+    }
 }
 
 enum class Risk(val word: String, val color: Color, val pill: Color) {
@@ -100,18 +114,18 @@ enum class Risk(val word: String, val color: Color, val pill: Color) {
 
 /** One row in History: app tile, the start of the message, app and time, risk pill. */
 @Composable
-fun ScamRow(app: SourceApp, preview: String, `when`: String, risk: Risk, onClick: () -> Unit, divider: Boolean = true) {
+fun ScamRow(app: SourceApp, preview: String, `when`: String, risk: Risk, onClick: () -> Unit, divider: Boolean = true, appLabel: String = app.label) {
     Column {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(vertical = 12.dp)
-                .semantics(mergeDescendants = true) { contentDescription = "${risk.word.lowercase()} risk, ${app.label.lowercase()}, ${`when`}: $preview" },
+                .semantics(mergeDescendants = true) { contentDescription = "${risk.word.lowercase()} risk, ${appLabel.lowercase()}, ${`when`}: $preview" },
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconTile(app.icon, app.tile, Color.White, size = 36.dp, corner = SaShapes.SmallTile, iconSize = 20.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 SaText("\"$preview\"", style = SaType.RowTitle, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                SaText("${app.label} · ${`when`.uppercase()}", style = SaType.Label.copy(fontWeight = null))
+                SaText("${appLabel.uppercase()} · ${`when`.uppercase()}", style = SaType.Label.copy(fontWeight = null))
             }
             Pill(risk.word, risk.pill, risk.color)
         }

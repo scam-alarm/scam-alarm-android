@@ -1,4 +1,4 @@
-# Handoff: where we are (10 Dec 2026, updated after step 3)
+# Handoff: where we are (10 Dec 2026, updated after step 4)
 
 ## Done
 - **Step 1 (scoring core)**: approved state, 116/116 tests passing (`gradle :core:test`).
@@ -41,6 +41,19 @@
     `HttpsRulesSource`: HTTPS only, no redirects, size-limited. INTERNET permission added (rules only).
     Gradle reads Google's copy of Maven Central first (Jon, 10 Dec): Central blocks big Robolectric jars per address.
     CI job `android-app` runs the app tests and keeps the pictures (Jon, 10 Dec).
+  - Step 3 merged into main (10 Dec).
+  - Step 4 (10 Dec, branch step-4-notification-pipeline, waiting for Jon's OK): notification pipeline.
+    Core: `NotificationParser` (skips own app, ongoing, group summaries, own replies; big text first; inbox lines;
+    MessagingStyle; marks hidden previews like "2 new messages" and cut-off text), `MessageFingerprint`,
+    `ReportWeek` (weeks start Sunday 18:00 local), `MessagePipeline` (repeat -> hidden count -> checked count ->
+    trusted sender -> score -> keep medium/high as `FoundScam`).
+    App: `ScamListenerService` (one background thread, `requestRebind` on disconnect, `ListenerStatus` flow),
+    `NotificationReader`, Room (`ScamAlarmDatabase`: alert, seen_message, trusted_sender, trusted_domain,
+    weekly_count), `CleanupWorker` daily (fingerprints 3 days, finds 30 days). Home and History read Room.
+    Jon (10 Dec): keep an 80-character preview on the phone; keep finds 30 days.
+    No backup and no device transfer (data_extraction_rules.xml). Trusted domains are stored but not used by
+    the scorer yet (that is a scoring change, needs tests). Warnings and hiding the original notification: step 6.
+    Robolectric tests use a plain Application (app/src/test/resources/robolectric.properties).
   - Known limits: hard-signal switch only on new categories; no Test set screen (testset.json via git); real sign-in untested until Jon's Supabase project exists.
     `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 
@@ -90,7 +103,7 @@
 2. Get Jon's answers on the open questions above (multiple-choice question tool).
 3. Jon sets up the publisher (keygen, secrets, deploy, daily job: docs/rules-backend.md) and sends the PUBLIC key.
 4. Jon's project address goes in `RulesConfig.BASE_URL`, his public key in `RulesPublicKey.BASE64`.
-5. After Jon approves step 3: step 4 of the build handoff.
+5. After Jon approves step 4: step 5 (onboarding) of the build handoff.
 
 ## How Jon works
 - Always ask questions with the multiple-choice question tool.

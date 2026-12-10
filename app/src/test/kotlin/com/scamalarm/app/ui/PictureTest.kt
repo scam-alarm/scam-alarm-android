@@ -31,7 +31,7 @@ import com.scamalarm.app.ui.components.TaskCard
 import com.scamalarm.app.ui.components.WarningPanel
 import com.scamalarm.app.ui.components.WeekCard
 import com.scamalarm.app.ui.shell.BlankAppBehind
-import com.scamalarm.app.ui.shell.FoundScam
+import com.scamalarm.app.ui.shell.HistoryItem
 import com.scamalarm.app.ui.shell.HighWarningOverlay
 import com.scamalarm.app.ui.shell.HistoryScreen
 import com.scamalarm.app.ui.shell.HomeScreen
@@ -57,10 +57,11 @@ class PictureTest {
     }
 
     private val scams = listOf(
-        FoundScam(SourceApp.Sms, "Royal Mail: your parcel is on hold, pay £1.99", "14:32", Risk.High, "This week"),
-        FoundScam(SourceApp.WhatsApp, "Hi Mum, this is my new number", "Yesterday", Risk.Medium, "This week"),
-        FoundScam(SourceApp.Gmail, "Your account is locked. Verify now", "Mon", Risk.High, "This week"),
-        FoundScam(SourceApp.Messenger, "You won a prize! Claim here", "12 Nov", Risk.Medium, "Earlier"),
+        HistoryItem(1, SourceApp.WhatsApp, "WhatsApp", "Hi Mum, new number…", "Today 14:32", Risk.High, "This week"),
+        HistoryItem(2, SourceApp.Sms, "Messages", "Royal Mail: your parcel is on hold, pay £1.99", "Tue 09:10", Risk.High, "This week"),
+        HistoryItem(3, SourceApp.Gmail, "Gmail", "Your account is locked. Verify now", "Mon 18:40", Risk.Medium, "This week"),
+        HistoryItem(4, SourceApp.Messenger, "Messenger", "Is this you in the video?", "Thu 3 Dec", Risk.Medium, "Last week"),
+        HistoryItem(5, SourceApp.Other, "Royal Bank", "Your card has been frozen. Call us now", "Tue 1 Dec", Risk.High, "Last week"),
     )
 
     @Test fun home_first_day() = shot("home_first_day") { HomeScreen(0, 0, "Sarah", {}, {}, {}) }

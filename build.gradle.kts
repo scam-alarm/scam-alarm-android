@@ -14,6 +14,7 @@ buildscript {
         if (withAndroidApp) {
             classpath("com.android.tools.build:gradle:${libs.findVersion("agp").get()}")
             classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:${libs.findVersion("kotlin").get()}")
+            classpath("com.google.devtools.ksp:symbol-processing-gradle-plugin:${libs.findVersion("ksp").get()}")
         }
     }
 }

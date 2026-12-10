@@ -4,6 +4,8 @@ import android.content.Context
 import com.scamalarm.core.FileRulesStorage
 import com.scamalarm.core.RuleSet
 import com.scamalarm.core.RuleUpdater
+import com.scamalarm.core.ScamScorer
+import com.scamalarm.core.ScoringMode
 import com.scamalarm.core.RulesPublicKey
 import com.scamalarm.core.RulesSource
 import java.io.File
@@ -21,9 +23,17 @@ object RulesConfig {
  */
 object Rules {
     @Volatile private var rules: RuleSet? = null
+    @Volatile private var scorerFor: Pair<RuleSet, ScamScorer>? = null
     private var updater: RuleUpdater? = null
 
     val current: RuleSet get() = rules ?: error("Rules.init not called")
+
+    /** The phone's scorer for [current], rebuilt only when the rules change. */
+    val scorer: ScamScorer get() {
+        val r = current
+        scorerFor?.let { (forRules, s) -> if (forRules === r) return s }
+        return ScamScorer(r, ScoringMode.MOBILE).also { scorerFor = r to it }
+    }
 
     fun init(context: Context) = synchronized(this) {
         if (updater != null) return

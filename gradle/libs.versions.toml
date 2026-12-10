@@ -1,4 +1,6 @@
 [versions]
+room = "2.7.2"
+ksp = "2.1.21-2.0.2"
 work = "2.11.2"
 kotlin = "2.1.21"
 agp = "8.10.1"
@@ -11,6 +13,9 @@ roborazzi = "1.50.0"
 junit4 = "4.13.2"
 
 [libraries]
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }

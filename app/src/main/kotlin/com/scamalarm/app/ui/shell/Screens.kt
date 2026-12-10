@@ -46,8 +46,8 @@ import com.scamalarm.app.ui.theme.SaColors
 import com.scamalarm.app.ui.theme.SaShapes
 import com.scamalarm.app.ui.theme.SaType
 
-/** A found scam as History lists it. Real ones come from storage in step 4. */
-data class FoundScam(val app: SourceApp, val preview: String, val time: String, val risk: Risk, val section: String)
+/** A found scam as History lists it. [section] is "This week", "Last week" or "Earlier". */
+data class HistoryItem(val id: Long, val app: SourceApp, val appLabel: String, val preview: String, val time: String, val risk: Risk, val section: String)
 
 /** Screen frame: top bar, grey background, padded column. Scrolls when text is large. */
 @Composable
@@ -81,7 +81,7 @@ fun HomeScreen(checked: Int, found: Int, guardianName: String?, onSettings: () -
 }
 
 @Composable
-fun HistoryScreen(scams: List<FoundScam>, onBack: () -> Unit, onOpen: (FoundScam) -> Unit) {
+fun HistoryScreen(scams: List<HistoryItem>, onBack: () -> Unit, onOpen: (HistoryItem) -> Unit) {
     var filter by remember { mutableStateOf<Risk?>(null) }
     ScreenFrame(onBack = onBack) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -99,7 +99,7 @@ fun HistoryScreen(scams: List<FoundScam>, onBack: () -> Unit, onOpen: (FoundScam
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SaText(section.uppercase(), Modifier.padding(horizontal = 4.dp), style = SaType.Label.copy(color = SaColors.Muted2, letterSpacing = SaType.LabelWide.letterSpacing))
                 Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(SaShapes.Card)).background(SaColors.Card).padding(horizontal = 16.dp)) {
-                    rows.forEachIndexed { i, s -> ScamRow(s.app, s.preview, s.time, s.risk, { onOpen(s) }, divider = i < rows.lastIndex) }
+                    rows.forEachIndexed { i, s -> ScamRow(s.app, s.preview, s.time, s.risk, { onOpen(s) }, divider = i < rows.lastIndex, appLabel = if (s.app == SourceApp.Other) s.appLabel else s.app.label) }
                 }
             }
         }
