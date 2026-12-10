@@ -11,6 +11,8 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 /** A found scam (spec, Tech tab: Alert). Stays on the phone; the preview is the first 80 characters. */
@@ -47,6 +49,13 @@ data class TrustedSender(@PrimaryKey(autoGenerate = true) val id: Long = 0, val 
 @Entity(tableName = "trusted_domain")
 data class TrustedDomain(@PrimaryKey val domain: String, val addedAt: Long)
 
+/**
+ * When each app last showed a message (checked or hidden). Covered apps uses it to spot an app
+ * that has gone quiet for about 2 weeks ("Notifications off?"). No message content.
+ */
+@Entity(tableName = "app_seen")
+data class AppSeen(@PrimaryKey val packageName: String, val firstSeenAt: Long, val lastSeenAt: Long)
+
 /** Messages checked and hidden per app per report week (week starts Sunday 18:00 local). */
 @Entity(tableName = "weekly_count", primaryKeys = ["weekStart", "packageName"])
 data class WeeklyCount(val weekStart: Long, val packageName: String, val checked: Int = 0, val hidden: Int = 0)
@@ -72,6 +81,15 @@ interface PipelineDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun insertAlert(alert: AlertEntity): Long
 
+    @Query("INSERT OR IGNORE INTO app_seen (packageName, firstSeenAt, lastSeenAt) VALUES (:packageName, :at, :at)")
+    fun ensureAppSeen(packageName: String, at: Long)
+
+    @Query("UPDATE app_seen SET lastSeenAt = MAX(lastSeenAt, :at) WHERE packageName = :packageName")
+    fun touchAppSeen(packageName: String, at: Long)
+
+    @Query("SELECT id FROM alert WHERE fingerprint = :fingerprint")
+    fun alertId(fingerprint: String): Long?
+
     @Query("DELETE FROM seen_message WHERE seenAt < :before")
     fun deleteSeenBefore(before: Long): Int
 
@@ -93,13 +111,25 @@ interface ReadDao {
     @Query("SELECT * FROM weekly_count WHERE weekStart = :weekStart ORDER BY packageName")
     fun week(weekStart: Long): List<WeeklyCount>
 
+    @Query("SELECT * FROM alert WHERE id = :id")
+    fun alert(id: Long): Flow<AlertEntity?>
+
+    @Query("SELECT * FROM app_seen")
+    fun appsSeen(): Flow<List<AppSeen>>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun addTrustedSender(sender: TrustedSender): Long
+
+    @Query("DELETE FROM trusted_sender WHERE packageName = :packageName AND senderKey = :senderKey")
+    fun removeTrustedSender(packageName: String, senderKey: String): Int
+
+    @Query("SELECT EXISTS(SELECT 1 FROM trusted_sender WHERE packageName = :packageName AND senderKey = :senderKey)")
+    fun isTrusted(packageName: String, senderKey: String): Flow<Boolean>
 }
 
 @Database(
-    entities = [AlertEntity::class, SeenMessage::class, TrustedSender::class, TrustedDomain::class, WeeklyCount::class],
-    version = 1,
+    entities = [AlertEntity::class, SeenMessage::class, TrustedSender::class, TrustedDomain::class, WeeklyCount::class, AppSeen::class],
+    version = 2,
     exportSchema = false,
 )
 abstract class ScamAlarmDatabase : RoomDatabase() {
@@ -108,7 +138,14 @@ abstract class ScamAlarmDatabase : RoomDatabase() {
 
     companion object {
         /** No cloud backup: android:allowBackup is false in the manifest. */
-        fun open(context: Context): ScamAlarmDatabase =
-            Room.databaseBuilder(context, ScamAlarmDatabase::class.java, "scam-alarm.db").build()
+        fun open(context: Context, name: String = "scam-alarm.db"): ScamAlarmDatabase =
+            Room.databaseBuilder(context, ScamAlarmDatabase::class.java, name).addMigrations(MIGRATION_1_2).build()
+
+        /** Step 6: app_seen, for Covered apps. Keeps everything already stored. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `app_seen` (`packageName` TEXT NOT NULL, `firstSeenAt` INTEGER NOT NULL, `lastSeenAt` INTEGER NOT NULL, PRIMARY KEY(`packageName`))")
+            }
+        }
     }
 }

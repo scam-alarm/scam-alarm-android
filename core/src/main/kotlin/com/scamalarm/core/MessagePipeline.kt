@@ -33,7 +33,11 @@ sealed interface MessageOutcome {
     data object Hidden : MessageOutcome
     data object TrustedSender : MessageOutcome
     data class Checked(val result: ScoreResult) : MessageOutcome
-    data class Found(val scam: FoundScam, val result: ScoreResult) : MessageOutcome
+    /**
+     * [text] is the whole message as the notification showed it, for the warning panel only.
+     * It is never stored or sent: [FoundScam.preview] is what the phone keeps.
+     */
+    data class Found(val scam: FoundScam, val result: ScoreResult, val text: String) : MessageOutcome
 }
 
 /**
@@ -83,7 +87,7 @@ class MessagePipeline(
             maybeCutOff = m.maybeCutOff,
         )
         store.saveFound(scam)
-        return MessageOutcome.Found(scam, result)
+        return MessageOutcome.Found(scam, result, m.text)
     }
 
     companion object {

@@ -4,6 +4,10 @@ import android.content.ComponentName
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import com.scamalarm.app.AppGraph
+import com.scamalarm.app.warn.Warner
+import com.scamalarm.app.warn.Warning
+import com.scamalarm.core.MessageOutcome
+import com.scamalarm.core.RiskLevel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.util.concurrent.Executors
@@ -17,7 +21,7 @@ object ListenerStatus {
 
 /**
  * Reads every app's notifications (spec, Tech tab). Each one is checked on a single
- * background thread, on the phone. Warnings come in step 6, guardian alerts in step 7.
+ * background thread, on the phone, then warned about (step 6). Guardian alerts come in step 7.
  */
 class ScamListenerService : NotificationListenerService() {
     override fun onListenerConnected() {
@@ -32,11 +36,26 @@ class ScamListenerService : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         val raw = NotificationReader.read(sbn, packageName)
+        val key = sbn.key
         worker.execute {
             val graph = AppGraph.from(applicationContext)
             // A teen's phone is checked only after the teen agrees (onboarding 1b).
             if (!graph.settings.now().protectionAllowed) return@execute
-            graph.pipeline.handle(raw, System.currentTimeMillis())
+            for (outcome in graph.pipeline.handle(raw, System.currentTimeMillis())) {
+                if (outcome !is MessageOutcome.Found) continue
+                val scam = outcome.scam
+                // High risk: hide the original so it can't be tapped later (spec, acting on a warning).
+                if (scam.level == RiskLevel.HIGH) runCatching { cancelNotification(key) }
+                Warner.warn(
+                    applicationContext,
+                    Warning(
+                        alertId = graph.store.alertId(scam.fingerprint) ?: 0L,
+                        scam = scam,
+                        appLabel = AppGraph.appLabel(packageManager, scam.packageName),
+                        text = outcome.text,
+                    ),
+                )
+            }
         }
     }
 

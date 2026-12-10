@@ -63,6 +63,27 @@ class RoomPipelineStoreTest {
         assertEquals(1, db.read().checkedInWeek(week).first())
     }
 
+    @Test fun apps_seen_and_alert_id_for_the_warning() = runBlocking {
+        var clock = 1_000L
+        val store = RoomPipelineStore(db, clock = { clock }) { it }
+        val p = MessagePipeline({ scorer }, { rules.version }, store, weekStart = { week })
+        val found = p.handle(sms(scam), week + 1).single() as MessageOutcome.Found
+        clock = 5_000L
+        p.handle(sms("2 new messages", "WhatsApp"), week + 2)
+        val seen = db.read().appsSeen().first().single()
+        assertEquals("com.google.android.apps.messaging", seen.packageName)
+        assertEquals(1_000L to 5_000L, seen.firstSeenAt to seen.lastSeenAt)
+        assertEquals(db.read().alerts().first().single().id, store.alertId(found.scam.fingerprint))
+    }
+
+    @Test fun trusting_and_untrusting_from_the_why_screen() = runBlocking {
+        val key = RoomPipelineStore.senderKey("+44 7700 900123")
+        db.read().addTrustedSender(TrustedSender(packageName = "com.google.android.apps.messaging", senderKey = key, addedAt = 0))
+        assertTrue(db.read().isTrusted("com.google.android.apps.messaging", key).first())
+        db.read().removeTrustedSender("com.google.android.apps.messaging", key)
+        assertEquals(false, db.read().isTrusted("com.google.android.apps.messaging", key).first())
+    }
+
     @Test fun hidden_counts_per_app() {
         pipeline.handle(sms("2 new messages", "WhatsApp"), week + 1)
         pipeline.handle(sms("Contents hidden", "WhatsApp"), week + 2)

@@ -136,6 +136,9 @@ class MessagePipelineTest {
         assertTrue(f.scam.reasons.isNotEmpty())
         assertEquals(rules.version, f.scam.rulesVersion)
         assertTrue(f.scam.preview.length <= MessagePipeline.PREVIEW_CHARS && f.scam.preview.endsWith("…"))
+        // The whole message is passed on for the warning panel, but only the preview is kept.
+        assertEquals(scamText, f.text)
+        assertFalse(store.found.single().toString().contains("or it will be returned"))
     }
 
     @Test fun everyday_text_is_counted_not_kept() {

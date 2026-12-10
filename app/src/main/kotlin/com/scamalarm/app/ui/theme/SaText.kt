@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -31,6 +32,17 @@ fun SaText(
     overflow: TextOverflow = TextOverflow.Clip,
 ) {
     Text(text, modifier.cssLineBox(style), color = color, textAlign = textAlign, maxLines = maxLines, overflow = overflow, style = style)
+}
+
+/** [SaText] for text with parts styled differently (web link domains underlined). */
+@Composable
+fun SaText(
+    text: AnnotatedString,
+    modifier: Modifier = Modifier,
+    style: TextStyle = SaType.Body,
+    color: Color = Color.Unspecified,
+) {
+    Text(text, modifier.cssLineBox(style), color = color, style = style)
 }
 
 internal fun Modifier.cssLineBox(style: TextStyle): Modifier = layout { measurable, constraints ->

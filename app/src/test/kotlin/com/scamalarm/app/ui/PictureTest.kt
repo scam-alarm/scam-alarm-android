@@ -34,7 +34,9 @@ import com.scamalarm.app.ui.shell.BlankAppBehind
 import com.scamalarm.app.ui.shell.HistoryItem
 import com.scamalarm.app.ui.shell.HighWarningOverlay
 import com.scamalarm.app.ui.shell.HistoryScreen
+import com.scamalarm.app.ui.shell.HomeKind
 import com.scamalarm.app.ui.shell.HomeScreen
+import com.scamalarm.app.ui.shell.HomeState
 import com.scamalarm.app.ui.theme.SaColors
 import com.scamalarm.app.ui.theme.ScamAlarmTheme
 import org.junit.Rule
@@ -64,8 +66,13 @@ class PictureTest {
         HistoryItem(5, SourceApp.Other, "Royal Bank", "Your card has been frozen. Call us now", "Tue 1 Dec", Risk.High, "Last week"),
     )
 
-    @Test fun home_first_day() = shot("home_first_day") { HomeScreen(0, 0, "Sarah", {}, {}, {}) }
-    @Test fun home_with_finds() = shot("home_with_finds") { HomeScreen(212, 3, "Sarah", {}, {}, {}) }
+    private val homeScams = listOf(
+        HistoryItem(1, SourceApp.WhatsApp, "WhatsApp", "Hi Mum, new number…", "Today 14:32", Risk.High, "This week"),
+        HistoryItem(2, SourceApp.Sms, "SMS", "Royal Mail: your parcel…", "Mon 09:10", Risk.High, "This week"),
+    )
+
+    @Test fun home_first_day() = shot("home_first_day") { HomeScreen(HomeState(HomeKind.FirstDay, 0, 0, guardianName = "Sarah")) }
+    @Test fun home_with_finds() = shot("home_with_finds") { HomeScreen(HomeState(HomeKind.Normal, 214, 2, recent = homeScams, quietApp = "Viber", guardianName = "Sarah")) }
     @Test fun history() = shot("history") { HistoryScreen(scams, {}, {}) }
     @Test fun history_empty() = shot("history_empty") { HistoryScreen(emptyList(), {}, {}) }
     @Test fun warning_high() = shot("warning_high") { HighWarningOverlay({}, {}) { BlankAppBehind() } }
@@ -98,7 +105,7 @@ class PictureTest {
         compose.setContent {
             androidx.compose.runtime.CompositionLocalProvider(
                 androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(3f, 2f),
-            ) { ScamAlarmTheme { HomeScreen(0, 0, "Sarah", {}, {}, {}) } }
+            ) { ScamAlarmTheme { HomeScreen(HomeState(HomeKind.FirstDay, 0, 0, guardianName = "Sarah")) } }
         }
         compose.onRoot().captureRoboImage("build/pictures/home_big_text_capped.png")
     }

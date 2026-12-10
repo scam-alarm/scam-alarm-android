@@ -8,8 +8,30 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
-    <!-- Onboarding step 4: find the phone's other browsers, so safe web links can open in one. -->
+    <!--
+        Covered apps: the messaging and email apps Scam Alarm lists when installed, and the
+        phone's own text messages app. Onboarding step 4: the phone's other browsers.
+    -->
     <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="com.google.android.apps.messaging" />
+        <package android:name="com.samsung.android.messaging" />
+        <package android:name="com.google.android.gm" />
+        <package android:name="com.microsoft.office.outlook" />
+        <package android:name="com.yahoo.mobile.client.android.mail" />
+        <package android:name="com.aol.mobile.aolapp" />
+        <package android:name="com.samsung.android.email.provider" />
+        <package android:name="com.facebook.orca" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="org.thoughtcrime.securesms" />
+        <package android:name="com.viber.voip" />
+        <package android:name="com.instagram.android" />
+        <package android:name="com.snapchat.android" />
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.BROWSABLE" />
@@ -25,7 +47,8 @@
         android:supportsRtl="true">
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -51,6 +74,11 @@
                 <data android:scheme="https" />
             </intent-filter>
         </activity>
+
+        <!-- "OK" on a warning notification. Not exported: only Scam Alarm's own notifications send it. -->
+        <receiver
+            android:name=".warn.WarningActionReceiver"
+            android:exported="false" />
 
         <!-- Reads notifications to check them on the phone. Message text never leaves the phone. -->
         <service

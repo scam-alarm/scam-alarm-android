@@ -62,24 +62,6 @@ fun ScreenFrame(onBack: (() -> Unit)? = null, onSettings: (() -> Unit)? = null, 
     }
 }
 
-/** Home, first-day state from the canvas. Other states (off, web link checker off) come in step 6. */
-@Composable
-fun HomeScreen(checked: Int, found: Int, guardianName: String?, onSettings: () -> Unit, onHistory: () -> Unit, onTestWarning: () -> Unit) {
-    ScreenFrame(onSettings = onSettings) {
-        StatusLine(Protection.On)
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            ScreenTitle(if (found == 0) "All quiet so far." else "We found $found ${if (found == 1) "scam" else "scams"}.", style = SaType.TitleSmall, center = true)
-            SaText("Scam Alarm is watching your messages.", style = SaType.BodyMuted, textAlign = TextAlign.Center)
-        }
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { ShieldIllustration() }
-        WeekCard(checked, found)
-        if (found > 0) LinkCard(SaIcons.Warning, "Scams we found", "See what we flagged", onHistory)
-        LinkCard(SaIcons.Warning, "See a test warning", "So you know what to expect", onTestWarning)
-        Spacer(Modifier.weight(1f))
-        if (guardianName != null) GuardianCard(guardianName, "$guardianName gets a weekly summary", "ALERT HER INSTANTLY", {})
-    }
-}
-
 @Composable
 fun HistoryScreen(scams: List<HistoryItem>, onBack: () -> Unit, onOpen: (HistoryItem) -> Unit) {
     var filter by remember { mutableStateOf<Risk?>(null) }
@@ -106,12 +88,13 @@ fun HistoryScreen(scams: List<HistoryItem>, onBack: () -> Unit, onOpen: (History
     }
 }
 
-/** Placeholder until the Settings screens are built (step 5 and later). */
+/** Placeholder until the Settings screens are built (a later step). Covered apps is reachable from here. */
 @Composable
-fun SettingsPlaceholder(onBack: () -> Unit) {
+fun SettingsPlaceholder(onBack: () -> Unit, onCoveredApps: () -> Unit) {
     ScreenFrame(onBack = onBack) {
         ScreenTitle("Settings")
-        SaText("Coming in a later step.", style = SaType.BodyMuted)
+        LinkCard(SaIcons.Phone, "Covered apps", "Which apps we check", onCoveredApps)
+        SaText("More settings come in a later step.", style = SaType.BodyMuted)
     }
 }
 

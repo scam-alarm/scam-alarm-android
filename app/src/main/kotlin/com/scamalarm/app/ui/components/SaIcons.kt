@@ -46,5 +46,11 @@ object SaIcons {
     val WebLink = icon("WebLink", "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1", stroke = 2.2f)
     val Compass = icon("Compass", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z", "M15.5 8.5l-2 5-5 2 2-5z", stroke = 2.2f)
     val Lock = icon("Lock", "M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z", "M8 11V7a4 4 0 0 1 8 0v4", stroke = 2.4f)
+    // Step 6 (canvas AlertDetail, HomeOff).
+    val Person = icon("Person", "M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8z", "M4 21c0-4 3.6-6 8-6s8 2 8 6")
+    val People = icon("People", "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2", "M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8z", stroke = 2.2f)
+    /** "Asks you to pay a fee" on the canvas. */
+    val Spark = icon("Spark", "M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4")
+    val WarningSmall = icon("WarningSmall", "M12 3l10 18H2L12 3z", "M12 10v5", "M12 18.2v.1", stroke = 2.2f)
     val Envelope = icon("Envelope", "M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z", "M3 7l9 6 9-6")
 }

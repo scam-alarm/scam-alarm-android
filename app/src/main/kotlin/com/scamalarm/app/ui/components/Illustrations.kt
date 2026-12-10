@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.scamalarm.app.ui.theme.SaColors
 
@@ -33,10 +34,10 @@ private sealed interface Mark {
 }
 
 @Composable
-private fun LineArt(marks: List<Mark>, description: String, modifier: Modifier = Modifier) {
+private fun LineArt(marks: List<Mark>, description: String, modifier: Modifier = Modifier, height: Dp = 130.dp, gridW: Float = 480f, gridH: Float = 300f) {
     val paths = remember(marks) { marks.filterIsInstance<Mark.Line>().associateWith { PathParser().parsePathString(it.d).toPath() } }
-    Canvas(modifier.height(130.dp).aspectRatio(480f / 300f).semantics { contentDescription = description }) {
-        scale(size.height / 300f, Offset.Zero) {
+    Canvas(modifier.height(height).aspectRatio(gridW / gridH).semantics { contentDescription = description }) {
+        scale(size.height / gridH, Offset.Zero) {
             for (m in marks) draw(m, paths)
         }
     }
@@ -101,4 +102,50 @@ fun WebLinkIllustration(modifier: Modifier = Modifier) = LineArt(
     ),
     "A phone with a web link being checked by a shield",
     modifier,
+)
+
+/** Home: the small shield with a tick beside "All good today." (84 x 84). */
+@Composable
+fun SmallShield(modifier: Modifier = Modifier) = LineArt(
+    listOf(
+        Mark.Circle(42f, 42f, 38f, SaColors.IllustrationBg, stroke = false),
+        Mark.Line("M42 14l22 8v18c0 14-9 22-22 28-13-6-22-14-22-28V22z", fill = SaColors.Shield),
+        Mark.Line("M32 40l8 8 14-16", width = 4.5f),
+    ),
+    "Shield with a tick", modifier, height = 84.dp, gridW = 84f, gridH = 84f,
+)
+
+/** Home, protection off: a phone with protection switched off. */
+@Composable
+fun OffIllustration(modifier: Modifier = Modifier) = LineArt(
+    listOf(
+        Soft,
+        Mark.Box(170f, 50f, 100f, 168f, 16f, Color.White),
+        Mark.Line("M250 126a30 30 0 1 0 -60 0a30 30 0 1 0 60 0", color = SaColors.Red),
+        Mark.Line("M220 106v22", width = 5f, color = SaColors.Red),
+        Mark.Line("M200 112a30 30 0 1 0 40 0", width = 5f, color = SaColors.Red),
+        Mark.Circle(296f, 84f, 18f, SaColors.AmberTile, stroke = false),
+        Mark.Line("M296 76v10", width = 4f, color = Color.White),
+        Mark.Line("M120 120l-14-8M118 156h-18", width = 2.5f),
+    ),
+    "A phone with protection switched off", modifier, height = 150.dp,
+)
+
+/** Covered apps: a phone with app tiles, each covered. */
+@Composable
+fun CoveredIllustration(modifier: Modifier = Modifier) = LineArt(
+    listOf(
+        Soft,
+        Mark.Box(150f, 48f, 140f, 176f, 18f, Color.White),
+        Mark.Box(170f, 76f, 30f, 30f, 8f, SaColors.GreenDot),
+        Mark.Box(210f, 76f, 30f, 30f, 8f, SaColors.Shield),
+        Mark.Box(250f, 76f, 22f, 30f, 8f, SaColors.AmberTile),
+        Mark.Box(170f, 120f, 30f, 30f, 8f, SaColors.Messenger),
+        Mark.Box(210f, 120f, 30f, 30f, 8f, SaColors.Telegram),
+        Mark.Box(250f, 120f, 22f, 30f, 8f, SaColors.Gmail),
+        Mark.Line("M170 176h100M170 194h64", width = 2.5f),
+        Mark.Circle(300f, 62f, 18f, SaColors.GreenDot, stroke = false),
+        Mark.Line("M291 62l6 6 11-13", width = 4f, color = Color.White),
+    ),
+    "A phone with app tiles, each covered", modifier,
 )

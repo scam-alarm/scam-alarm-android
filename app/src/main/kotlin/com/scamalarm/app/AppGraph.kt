@@ -16,7 +16,7 @@ class AppGraph private constructor(context: Context) {
     val db: ScamAlarmDatabase = ScamAlarmDatabase.open(context)
     val settings = AppSettings(context)
     private val pm: PackageManager = context.packageManager
-    val store = RoomPipelineStore(db) { pkg -> appLabel(pm, pkg) }
+    val store = RoomPipelineStore(db, appLabel = { pkg -> appLabel(pm, pkg) })
     val pipeline = MessagePipeline(
         scorer = { Rules.scorer },
         rulesVersion = { Rules.current.version },
@@ -37,7 +37,7 @@ class AppGraph private constructor(context: Context) {
         fun weekStart(now: Long, zone: ZoneId = ZoneId.systemDefault()): Long =
             ReportWeek.start(Instant.ofEpochMilli(now), zone).toEpochMilli()
 
-        private fun appLabel(pm: PackageManager, pkg: String): String = try {
+        fun appLabel(pm: PackageManager, pkg: String): String = try {
             pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
         } catch (e: PackageManager.NameNotFoundException) {
             pkg

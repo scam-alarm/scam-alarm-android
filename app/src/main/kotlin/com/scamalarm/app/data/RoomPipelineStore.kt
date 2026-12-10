@@ -7,6 +7,7 @@ import java.util.concurrent.TimeUnit
 /** The core pipeline's storage, in Room. Called off the main thread. */
 class RoomPipelineStore(
     private val db: ScamAlarmDatabase,
+    private val clock: () -> Long = System::currentTimeMillis,
     private val appLabel: (packageName: String) -> String,
 ) : PipelineStore {
     private val dao = db.pipeline()
@@ -17,12 +18,20 @@ class RoomPipelineStore(
         dao.isTrustedSender(packageName, senderKey(sender))
 
     override fun countChecked(weekStart: Long, packageName: String) = db.runInTransaction {
-        dao.ensureWeek(weekStart, packageName); dao.addChecked(weekStart, packageName)
+        dao.ensureWeek(weekStart, packageName); dao.addChecked(weekStart, packageName); seen(packageName)
     }
 
     override fun countHidden(weekStart: Long, packageName: String) = db.runInTransaction {
-        dao.ensureWeek(weekStart, packageName); dao.addHidden(weekStart, packageName)
+        dao.ensureWeek(weekStart, packageName); dao.addHidden(weekStart, packageName); seen(packageName)
     }
+
+    private fun seen(packageName: String) {
+        val now = clock()
+        dao.ensureAppSeen(packageName, now); dao.touchAppSeen(packageName, now)
+    }
+
+    /** The id of the History row for a find, for the warning's Why? button. */
+    fun alertId(fingerprint: String): Long? = dao.alertId(fingerprint)
 
     override fun saveFound(scam: FoundScam) {
         dao.insertAlert(

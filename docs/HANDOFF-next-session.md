@@ -1,4 +1,4 @@
-# Handoff: where we are (10 Dec 2026, updated after step 5)
+# Handoff: where we are (10 Dec 2026, updated after step 6)
 
 ## Done
 - **Step 1 (scoring core)**: approved state, 116/116 tests passing (`gradle :core:test`).
@@ -67,6 +67,15 @@
     RoleManager on Android 10+). Until step 10 every web link goes straight to the chosen browser, unchecked.
     Jon (10 Dec): build later screens now, wire later: guardian email is sent in step 7, Get Premium buys in step 9.
     Copy: "a family member" instead of "your guardian" on Teen and Privacy (Jon, 10 Dec).
+- **Step 6 (warnings)** on branch `step-6-warnings`, waiting for Jon:
+    Medium risk: heads-up notification (channel "warnings", high importance), lock screen shows only
+    "Possible scam message", actions Why? and OK. High risk: the original notification is hidden and a panel
+    (`WarningOverlay`, TYPE_APPLICATION_OVERLAY) shows over other apps with the whole message; without
+    "display over other apps" it falls back to a heads-up. Full message text is held in memory for the panel only,
+    never stored (`MessageOutcome.Found.text`). Plain reasons: `core/ReasonText.kt` (all 30 categories + heuristics).
+    Why screen (from warnings, History, Home) with "I know this sender" + UNDO. Home states: first day, normal,
+    off, web link checker off, warnings off / smaller (amber cards, not on the canvas). Covered apps with the
+    "quiet for 14 days" check (Room v2: `app_seen` table, migration 1->2 tested).
   - Known limits: hard-signal switch only on new categories; no Test set screen (testset.json via git); real sign-in untested until Jon's Supabase project exists.
     `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 
@@ -116,7 +125,7 @@
 2. Get Jon's answers on the open questions above (multiple-choice question tool).
 3. Jon sets up the publisher (keygen, secrets, deploy, daily job: docs/rules-backend.md) and sends the PUBLIC key.
 4. Jon's project address goes in `RulesConfig.BASE_URL`, his public key in `RulesPublicKey.BASE64`.
-5. After Jon approves step 5: step 6 (warnings) of the build handoff.
+5. After Jon approves step 6: step 7 (guardian alerts) of the build handoff.
 
 ## How Jon works
 - Always ask questions with the multiple-choice question tool.

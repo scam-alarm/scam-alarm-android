@@ -51,14 +51,14 @@ enum class Protection { On, Off }
 
 /** "● PROTECTING THIS PHONE" (green) or "● NOT PROTECTING" (red). */
 @Composable
-fun StatusLine(state: Protection, modifier: Modifier = Modifier) {
+fun StatusLine(state: Protection, modifier: Modifier = Modifier, start: Boolean = false) {
     val (color, dot, text) = when (state) {
         Protection.On -> Triple(SaColors.Green, SaColors.GreenDot, "PROTECTING THIS PHONE")
         Protection.Off -> Triple(SaColors.Red, SaColors.Red, "NOT PROTECTING THIS PHONE")
     }
     Row(
         modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(10.dp, if (start) Alignment.Start else Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(10.dp).clip(RoundedCornerShape(SaShapes.Pill)).background(dot))
@@ -91,6 +91,7 @@ enum class SourceApp(val label: String, val tile: Color, val icon: ImageVector) 
     Gmail("GMAIL", SaColors.Gmail, SaIcons.Mail),
     Messenger("MESSENGER", SaColors.Messenger, SaIcons.Chat),
     Telegram("TELEGRAM", SaColors.Telegram, SaIcons.Send),
+    Viber("VIBER", Color(0xFF7360F2), SaIcons.Chat),
     /** Any other app: grey tile; rows show the app's own name. */
     Other("APP", SaColors.Muted2, SaIcons.Chat);
 
@@ -100,6 +101,7 @@ enum class SourceApp(val label: String, val tile: Color, val icon: ImageVector) 
             packageName == "com.google.android.gm" -> Gmail
             packageName == "com.facebook.orca" -> Messenger
             packageName.startsWith("org.telegram") -> Telegram
+            packageName == "com.viber.voip" -> Viber
             packageName == "com.google.android.apps.messaging" || packageName == "com.samsung.android.messaging" ||
                 packageName == "com.android.mms" || packageName == "com.android.messaging" -> Sms
             else -> Other
@@ -135,7 +137,7 @@ fun ScamRow(app: SourceApp, preview: String, `when`: String, risk: Risk, onClick
 
 /** The message inside a warning: app tile, "SMS MESSAGE · sender", first line of the text. */
 @Composable
-fun MessageCard(app: SourceApp, sender: String, preview: String, modifier: Modifier = Modifier) {
+fun MessageCard(app: SourceApp, sender: String, preview: String, modifier: Modifier = Modifier, label: String = "${app.label} MESSAGE", lines: Int = 1) {
     Row(
         modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(SaColors.Card).padding(horizontal = 14.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -143,9 +145,24 @@ fun MessageCard(app: SourceApp, sender: String, preview: String, modifier: Modif
     ) {
         IconTile(app.icon, SaColors.Neutral, SaColors.Text2, size = 46.dp, iconSize = 24.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            SaText("${app.label} MESSAGE · $sender", style = SaType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            SaText(preview, style = SaType.Body, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            SaText("${label.uppercase()} · $sender", style = SaType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            SaText(preview, style = SaType.Body, maxLines = lines, overflow = TextOverflow.Ellipsis)
         }
+    }
+}
+
+/** The whole message under a coloured app tile, as the canvas WhatsApp panel shows it. */
+@Composable
+fun FullMessageCard(app: SourceApp, sender: String, text: String, label: String, lines: Int, modifier: Modifier = Modifier) {
+    Column(
+        modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(SaColors.Card).padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            IconTile(app.icon, app.tile, Color.White, size = 36.dp, iconSize = 20.dp, corner = 10.dp)
+            SaText("${label.uppercase()} · $sender", style = SaType.Label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        SaText(text, style = SaType.Body, maxLines = lines, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -165,6 +182,10 @@ fun WarningPanel(
     onWhy: () -> Unit,
     modifier: Modifier = Modifier,
     color: Color = SaColors.Red,
+    /** "SMS MESSAGE", "WHATSAPP" or the app's own name for other apps. */
+    label: String = "${app.label} MESSAGE",
+    /** The canvas shows one line for a text, the whole message for WhatsApp. */
+    previewLines: Int = 1,
 ) {
     Column(
         // At least the canvas height (422); grows if the phone's text is large.
@@ -181,7 +202,8 @@ fun WarningPanel(
         }
         Column(Modifier.weight(1f).padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             ScreenTitle("Looks like a scam.", style = SaType.Title.copy(color = Color.White))
-            MessageCard(app, sender, preview)
+            if (previewLines > 1) FullMessageCard(app, sender, preview, label, previewLines)
+            else MessageCard(app, sender, preview, label = label, lines = previewLines)
             Column(Modifier.padding(start = 2.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (line in listOf("DON'T TAP LINKS", "DON'T REPLY", "DON'T PAY")) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
