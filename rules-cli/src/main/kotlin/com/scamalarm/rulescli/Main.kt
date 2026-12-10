@@ -5,7 +5,10 @@ import com.scamalarm.core.MiniJson
 import com.scamalarm.core.MobileProfile
 import com.scamalarm.core.Proposal
 import com.scamalarm.core.RiskLevel
+import com.scamalarm.core.FileRulesStorage
 import com.scamalarm.core.RuleSet
+import com.scamalarm.core.RuleUpdater
+import com.scamalarm.core.RulesSource
 import com.scamalarm.core.RuleUpdateValidator
 import com.scamalarm.core.RulesSignature
 import com.scamalarm.core.ScamScorer
@@ -50,6 +53,7 @@ class Cli(private val out: (String) -> Unit) {
             "sign" -> sign(rest)
             "verify" -> verify(rest)
             "migrate-v1" -> migrateV1(rest)
+            "check-download" -> checkDownload(rest)
             else -> usage()
         }
     }
@@ -68,6 +72,7 @@ class Cli(private val out: (String) -> Unit) {
               sign <rules.json> <private-key> [sig-out]               sign a file (raw r||s, base64)
               verify <rules.json> <sig> <public-key>                  check a signature
               migrate-v1 <legacy.json> <out.json>                     turn the extension's rules into format 2
+              check-download <bucket-dir> <public-key>                run the phone's rules download against a copy of the bucket
             """.trimIndent()
         )
         return 2
@@ -264,6 +269,27 @@ class Cli(private val out: (String) -> Unit) {
     }
 
     // ---- migrate -------------------------------------------------------------------------
+
+    /** What a phone with the bundled rules would do with this bucket (a local folder copy). */
+    private fun checkDownload(args: List<String>): Int {
+        val dir = File(arg(args, 0, "bucket folder"))
+        val key = RulesSignature.publicKeyFromBase64(File(arg(args, 1, "public key")).readText().trim())
+        val source = RulesSource { path, max ->
+            val f = File(dir, path)
+            if (!f.isFile) throw java.io.IOException("no $path")
+            f.readBytes().also { if (it.size > max) throw java.io.IOException("$path is too big") }
+        }
+        val saved = File(dir, ".phone").apply { deleteRecursively() }
+        val updater = RuleUpdater(source, FileRulesStorage(saved), key)
+        val outcome = updater.checkNow(updater.loadCurrent())
+        saved.deleteRecursively()
+        return when (outcome) {
+            is RuleUpdater.Outcome.Updated -> { out("Updated to version ${outcome.rules.version}"); 0 }
+            is RuleUpdater.Outcome.UpToDate -> { out("Up to date at version ${outcome.version}"); 0 }
+            is RuleUpdater.Outcome.UpdatesOff -> { out("Updates are off"); 1 }
+            is RuleUpdater.Outcome.Failed -> { out("Refused:"); outcome.reasons.forEach { out("  - $it") }; 1 }
+        }
+    }
 
     private fun migrateV1(args: List<String>): Int {
         val legacy = readRules(arg(args, 0, "legacy rules file"))

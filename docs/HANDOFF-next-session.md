@@ -27,6 +27,8 @@
   - Jon approved the 5 phone categories + 5 demotes (fixed 'earn 300', dropped 'to avoid a'): bundled rules are now v2.
   - Jon approved proposal 0003 (9 Dec 2026): turned down 'gift card', 'i'll pay you back', 'this is my new number', 'my new number', 'save this number'. Bundled rules are now version 3 (file name stays scam_rules_v2.json = format 2). Test set: 41/45 scams found, 0/44 everyday texts flagged. Hi Mum/Dad new-number examples now Medium (70), not High; Jon accepted this.
   - Admin site built (branch admin-site): `admin/` Next.js, practice mode without Supabase settings, sign-in = email link + passkey every time (`0003_admin_passkey.sql`: is_admin() needs aal2). Test-set results from a TypeScript copy of the phone scoring (`_shared/scorer.ts`, `evaluate.ts`), parity-checked against Kotlin in CI. Setup steps for Jon: `docs/admin-site.md`.
+  - Admin site merged into main (10 Dec). Jon kept the 3 differences from the preview as built.
+  - Rules download (10 Dec, branch rules-download): `RuleUpdater` in core; every 6 hours; no public key = no downloads (`RulesPublicKey.BASE64` is null until Jon sends his). Android wiring (WorkManager periodic 6h with network constraint, HTTPS RulesSource with size limit, FileRulesStorage in filesDir, swap the scorer's rules on Updated) is done with step 3, as the Android SDK can't be downloaded in this container.
   - Known limits: hard-signal switch only on new categories; no Test set screen (testset.json via git); real sign-in untested until Jon's Supabase project exists.
     `migrate-v1` + `apply` of that proposal rebuilds the bundled file exactly (tested).
 

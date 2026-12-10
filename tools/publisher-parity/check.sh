@@ -85,6 +85,21 @@ for f in proposals/applied/*.json proposals/*.json tools/publisher-parity/fixtur
   same_lines "$name"
 done
 
+# Download: the real publisher writes a bucket; the phone's Kotlin downloader accepts it,
+# and refuses it when the file is changed or signed by another key.
+"$KT" keygen "$WORK/dl.key" "$WORK/dl.pub" > /dev/null
+"$KT" keygen "$WORK/other.key" "$WORK/other.pub" > /dev/null
+"$DENO" run -q --allow-read --allow-write tools/publisher-parity/ts_cli.ts publish-dir "$WORK/bucket" "$WORK/dl.key" "$V2" tools/publisher-parity/fixtures/add-remove-weight.json > /dev/null
+want="Updated to version $(( $(grep -m1 '"version"' "$V2" | tr -dc 0-9) + 1 ))"
+got=$("$KT" check-download "$WORK/bucket" "$WORK/dl.pub" 2>&1 | grep -v '^Picked up ' || true)
+[ "$got" = "$want" ] && echo "same       phone downloads what the publisher wrote" || { echo "DIFFERENT  download: $got (wanted $want)"; fail=1; }
+"$KT" check-download "$WORK/bucket" "$WORK/other.pub" > /dev/null 2>&1 \
+  && { echo "DIFFERENT  download accepted another key"; fail=1; } || echo "same       phone refuses another key"
+for f in "$WORK"/bucket/v*/rules.json; do :; done
+printf ' ' >> "$f"
+"$KT" check-download "$WORK/bucket" "$WORK/dl.pub" > /dev/null 2>&1 \
+  && { echo "DIFFERENT  download accepted a changed file"; fail=1; } || echo "same       phone refuses a changed file"
+
 # Cross-signing: TypeScript signs, Kotlin verifies.
 "$KT" keygen "$WORK/private.key" "$WORK/public.key" > /dev/null
 "$DENO" run -q --allow-read --allow-write tools/publisher-parity/ts_cli.ts sign "$V2" "$WORK/private.key" "$WORK/v2.sig"

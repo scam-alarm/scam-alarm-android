@@ -119,3 +119,29 @@ You need the project open in Android Studio (it has Java) and Node.js installed.
 Adding yourself as an admin and the first publish (bootstrap) happen with the review screen.
 
 Nothing here holds real message text. The test set is made up. Blocklist entries hold only a web domain or a sender.
+
+## How phones download new rules
+
+`core/.../RuleUpdater.kt` (pure Kotlin, tested on the JVM). Decisions (Jon, 10 Dec 2026):
+
+- Phones check every **6 hours**. They read `manifest.json` (a few hundred bytes) and download
+  `v<N>/rules.json` only when the manifest names a newer version.
+- The download must match the manifest's SHA-256, carry a valid signature from the publisher's key,
+  and pass the phone's update checks (newer version, 16 required categories, no more than 20% of
+  keywords dropped, valid weights and limits). Any problem: the phone keeps the rules it has.
+- The accepted file and its signature are saved together (written to a temporary file, then
+  renamed). At start the phone uses the saved file only if its signature still checks out and it
+  is at least as new as the rules built into the app.
+- **No public key in the app, no downloads.** `RulesPublicKey.BASE64` is empty until Jon sends
+  the public key (made in setup step 2 above). Then it goes in that one place.
+- Base address for the Android app (step 3):
+  `https://<project-ref>.supabase.co/storage/v1/object/public/rules/`.
+
+Check a copy of the bucket the way a phone would:
+
+```bash
+./gradlew -q :rules-cli:run --args="check-download <bucket-folder> <public-key-file>"
+```
+
+The parity check (`tools/publisher-parity/check.sh`, in CI) runs the real publisher into a folder,
+then the phone's downloader against it: it must accept it, and refuse another key or a changed file.
